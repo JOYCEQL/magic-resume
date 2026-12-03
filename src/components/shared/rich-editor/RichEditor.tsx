@@ -57,7 +57,6 @@ import {
 } from "@/lib/richText";
 import { BetterSpace } from "./BetterSpace";
 import { toast } from "sonner";
-import "@/styles/tiptap.scss";
 
 interface RichTextEditorProps {
   content?: string;

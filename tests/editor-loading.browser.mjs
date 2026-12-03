@@ -75,8 +75,18 @@ test("dashboard starts downloading the editor before navigation", { timeout: 60_
   t.after(() => browser.close());
   const page = await browser.newPage();
   const id = await seed(page);
+  // A later editor import can mask a broken stylesheet URL in the initial HTML.
+  const failedStyles = [];
+  page.on("response", response => {
+    if (response.request().resourceType() !== "stylesheet" || response.status() === 304) return;
+    if (new URL(response.url()).origin !== new URL(baseURL).origin) return;
+    if (!response.ok() || !response.headers()["content-type"]?.includes("text/css")) {
+      failedStyles.push(response.url());
+    }
+  });
   const downloaded = page.waitForResponse(response => editorPattern.test(response.url()));
   await page.goto(`${baseURL}/app/dashboard/resumes`);
+  assert.deepEqual(failedStyles, [], "dashboard stylesheets must load as CSS");
   assert.equal((await downloaded).status(), 200);
   await page.locator(`[data-resume-id="${id}"]`).getByRole("button", { name: "编辑", exact: true }).click();
   await page.locator("#input-item h3").click();

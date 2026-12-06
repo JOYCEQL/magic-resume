@@ -56,6 +56,7 @@ const IframeTemplateViewer = () => {
     >
       <div
         {...{ [TEMPLATE_SNAPSHOT_ROOT_ATTRIBUTE]: "" }}
+        dir="ltr"
         className={cn(
           "bg-white relative origin-top-left",
           isSnapshotMode ? "" : "mx-auto"

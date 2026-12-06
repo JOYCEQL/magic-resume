@@ -250,3 +250,11 @@
   padding: 0;
   box-sizing: border-box;
 }
+
+/* Arabic UI (html[lang="ar"]): system Arabic fonts first, no download.
+   Resume documents keep their own font (inline style) and direction (dir="ltr"). */
+html:lang(ar) {
+  font-family: "Geeza Pro", "Noto Sans Arabic", Tahoma, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: normal;
+  line-height: 1.75;
+}

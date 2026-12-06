@@ -133,7 +133,7 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
     >
-      <div className="flex items-center justify-between px-6 h-full pr-2">
+      <div className="flex items-center justify-between px-6 h-full pe-2">
         <div className="flex items-center space-x-4 scrollbar-hide">
           <motion.div
             className="flex items-center space-x-2 shrink-0 cursor-pointer"
@@ -155,10 +155,10 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
               onBlur={(e) => {
                 updateResumeTitle(e.target.value || "未命名简历");
               }}
-              className="w-56 text-sm h-8 bg-muted/30 border-transparent hover:bg-muted/60 focus:bg-background transition-colors px-2.5 py-1 pr-8 shadow-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:border-border rounded-md font-medium text-foreground/90 hover:text-foreground"
+              className="w-56 text-sm h-8 bg-muted/30 border-transparent hover:bg-muted/60 focus:bg-background transition-colors px-2.5 py-1 pe-8 shadow-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:border-border rounded-md font-medium text-foreground/90 hover:text-foreground"
               placeholder="简历名称"
             />
-            <Edit2 className="w-3.5 h-3.5 absolute right-2.5 text-muted-foreground/40 pointer-events-none transition-colors group-hover:text-muted-foreground/80" />
+            <Edit2 className="w-3.5 h-3.5 absolute end-2.5 text-muted-foreground/40 pointer-events-none transition-colors group-hover:text-muted-foreground/80" />
           </div>
 
           {/* Backup Status Badge */}
@@ -169,7 +169,7 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
                   <motion.div
                     className={`
                       hidden md:flex items-center gap-1.5 px-2 py-1 rounded-md cursor-pointer
-                      text-xs font-medium transition-colors ml-2
+                      text-xs font-medium transition-colors ms-2
                       ${backupConfigured
                         ? "text-emerald-600/80 hover:bg-emerald-100/50 dark:text-emerald-500/80 dark:hover:bg-emerald-900/30"
                         : "text-amber-600/80 hover:bg-amber-100/50 dark:text-amber-500/80 dark:hover:bg-amber-900/30"
@@ -193,7 +193,7 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
                           className="relative"
                         >
                           <ShieldAlert className="w-4 h-4" />
-                          <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-amber-500" />
+                          <span className="absolute -top-0.5 -end-0.5 w-1.5 h-1.5 rounded-full bg-amber-500" />
                         </motion.div>
                         <span>{t("previewDock.backup.notConfigured")}</span>
                       </>

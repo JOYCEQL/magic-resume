@@ -117,7 +117,7 @@ export function GrammarCheckDrawer() {
 
   return (
     <Sheet open={isOpen} onOpenChange={handleOpenChange} modal={false}>
-      <SheetContent side="left" className="w-[400px] sm:w-[450px] p-0 flex flex-col gap-0 border-r shadow-lg bg-muted/30 backdrop-blur-xl">
+      <SheetContent side="left" className="w-[400px] sm:w-[450px] p-0 flex flex-col gap-0 border-e shadow-lg bg-muted/30 backdrop-blur-xl">
         <div className="p-6 pb-4 bg-background/80 backdrop-blur-sm sticky top-0 z-10 border-b">
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2">
@@ -188,7 +188,7 @@ export function GrammarCheckDrawer() {
                          <div className="grid gap-3">
                             {/* 原文 */}
                             <div className="space-y-1.5 group/original">
-                                <div className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider pl-1">
+                                <div className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider ps-1">
                                     {t("original")}
                                 </div>
                                 <div className="p-3 rounded-lg bg-red-50/50 dark:bg-red-950/20 text-sm text-foreground/80 leading-relaxed border border-red-100/50 dark:border-red-900/30 transition-colors group-hover/original:bg-red-50 dark:group-hover/original:bg-red-950/30">
@@ -211,7 +211,7 @@ export function GrammarCheckDrawer() {
 
                             {/* 建议 */}
                             <div className="space-y-1.5 group/suggestion">
-                                <div className="text-[10px] font-medium text-emerald-600/80 dark:text-emerald-400/80 uppercase tracking-wider pl-1">
+                                <div className="text-[10px] font-medium text-emerald-600/80 dark:text-emerald-400/80 uppercase tracking-wider ps-1">
                                     {t("suggestion")}
                                 </div>
                                 <div className="p-3 rounded-lg bg-emerald-50/50 dark:bg-emerald-950/20 text-sm text-foreground leading-relaxed border border-emerald-100/50 dark:border-emerald-900/30 font-medium transition-colors group-hover/suggestion:bg-emerald-50 dark:group-hover/suggestion:bg-emerald-950/30">
@@ -230,7 +230,7 @@ export function GrammarCheckDrawer() {
                                     handleAccept(index);
                                 }}
                             >
-                                <Check className="w-4 h-4 mr-2" />
+                                <Check className="w-4 h-4 me-2" />
                                 {t("accept")}
                             </Button>
                             <Button 
@@ -242,7 +242,7 @@ export function GrammarCheckDrawer() {
                                     handleIgnore(index);
                                 }}
                             >
-                                <X className="w-4 h-4 mr-2" />
+                                <X className="w-4 h-4 me-2" />
                                 {t("ignore")}
                             </Button>
                         </div>

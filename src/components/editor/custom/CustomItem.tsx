@@ -107,7 +107,7 @@ const CustomItem = ({
           dragControls.start(event);
         }}
         className={cn(
-          "w-12 flex items-center justify-center border-r shrink-0 touch-none",
+          "w-12 flex items-center justify-center border-e shrink-0 touch-none",
           "border-border",
           expandedId === item.id
             ? "cursor-not-allowed"
@@ -151,7 +151,7 @@ const CustomItem = ({
             )}
           </div>
 
-          <div className="flex items-center gap-2 ml-4 shrink-0">
+          <div className="flex items-center gap-2 ms-4 shrink-0">
             <Button
               variant="ghost"
               size="sm"

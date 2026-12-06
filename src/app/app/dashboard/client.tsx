@@ -156,7 +156,7 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
                                 </div>
                               </SidebarMenuButton>
                               {item.items && open && (
-                                <div className="ml-9 mt-1 space-y-1 border-l-2 border-muted pl-2">
+                                <div className="ms-9 mt-1 space-y-1 border-s-2 border-muted ps-2">
                                   {item.items.map((subItem) => (
                                     <div
                                       key={subItem.href}

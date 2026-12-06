@@ -544,7 +544,7 @@ const IconSelector: React.FC<IconSelectorProps> = ({ value, onChange }) => {
             ))}
           </div>
 
-          <div className="grid grid-cols-8 gap-2 max-h-[400px] overflow-x-hidden overflow-y-auto pr-2">
+          <div className="grid grid-cols-8 gap-2 max-h-[400px] overflow-x-hidden overflow-y-auto pe-2">
             {filteredIcons.map(({ value: iconValue, icon: Icon, label }) => (
               <Button
                 key={iconValue}

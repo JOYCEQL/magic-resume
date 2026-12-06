@@ -839,7 +839,7 @@ export function SidePanel({
               <Select
                 value={
                   normalizeDateFormat(globalSettings?.dateFormat) ??
-                  (locale === "en" ? "MM/YYYY" : "YYYY/MM")
+                  ((locale === "en" || locale === "ar") ? "MM/YYYY" : "YYYY/MM")
                 }
                 onValueChange={(value) =>
                   updateGlobalSettings({

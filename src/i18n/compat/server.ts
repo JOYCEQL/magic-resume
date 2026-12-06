@@ -1,13 +1,15 @@
 import { defaultLocale, Locale } from "@/i18n/config";
 import zhMessages from "@/i18n/locales/zh.json";
 import enMessages from "@/i18n/locales/en.json";
+import arMessages from "@/i18n/locales/ar.json";
 import { createTranslator } from "./utils";
 
 type Messages = Record<string, unknown>;
 
 const MESSAGES: Record<Locale, Messages> = {
   zh: zhMessages as Messages,
-  en: enMessages as Messages
+  en: enMessages as Messages,
+  ar: arMessages as Messages
 };
 
 let requestLocale: Locale = defaultLocale;

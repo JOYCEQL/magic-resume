@@ -15,6 +15,7 @@ import { NextIntlClientProvider } from "@/i18n/compat/client";
 import { useEffect, useState } from "react";
 import zhMessages from "@/i18n/locales/zh.json";
 import enMessages from "@/i18n/locales/en.json";
+import arMessages from "@/i18n/locales/ar.json";
 import { Providers } from "@/app/providers";
 import { getLocaleFromPathname, getPreferredLocale } from "@/i18n/runtime";
 import { LOCALE_CHANGE_EVENT } from "@/hooks/useLocaleSwitch";
@@ -91,7 +92,7 @@ function RootComponent() {
     };
   }, []);
 
-  const messages = locale === "en" ? enMessages : zhMessages;
+  const messages = locale === "en" ? enMessages : locale === "ar" ? arMessages : zhMessages;
 
   useEffect(() => {
     document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; SameSite=Lax`;

@@ -6,6 +6,21 @@ import Link from "@/lib/link";
 import Logo from "@/components/shared/Logo";
 import { LandingGitHubStars } from "./LandingGitHubStars";
 import { ContactPopover } from "@/components/shared/ContactPopover";
+import atomGitIcon from "@/assets/landing/atomgit.png";
+
+function AtomGitLink() {
+  return (
+    <a
+      href="https://atomgit.com/JOYCEQL/magic-resume"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="landing-icon-button"
+      title="AtomGit"
+    >
+      <img src={atomGitIcon} width={20} height={20} alt="AtomGit" />
+    </a>
+  );
+}
 
 export default function LandingHeader() {
   const { locale, switchLocale } = useLocaleSwitch();
@@ -64,6 +79,9 @@ export default function LandingHeader() {
           <div className="landing-header-github">
             <LandingGitHubStars />
           </div>
+          <div className="landing-header-github">
+            <AtomGitLink />
+          </div>
           <Link
             href="/app/dashboard/resumes"
             className="landing-button landing-nav-cta"
@@ -102,6 +120,7 @@ export default function LandingHeader() {
           )}
           <ContactPopover />
           <LandingGitHubStars />
+          <AtomGitLink />
           <Link href="/app/dashboard/resumes" className="landing-button">
             {t("start")}
             <ArrowUpRight size={16} />

@@ -6,8 +6,8 @@ import type { Locale } from "@/i18n/config";
 
 interface LanguageOption {
   value: Locale;
-  labelKey: "zh" | "en";
-  descKey: "zhDesc" | "enDesc";
+  labelKey: "zh" | "en" | "ar";
+  descKey: "zhDesc" | "enDesc" | "arDesc";
   glyph: string;
   code: string;
   sampleTitle: string;
@@ -32,6 +32,15 @@ const languageOptions: LanguageOption[] = [
     code: "EN-US",
     sampleTitle: "Resume",
     sampleMeta: "Bio · Work",
+  },
+  {
+    value: "ar",
+    labelKey: "ar",
+    descKey: "arDesc",
+    glyph: "ع",
+    code: "AR",
+    sampleTitle: "السيرة الذاتية",
+    sampleMeta: "التعليم · الخبرة",
   },
 ];
 

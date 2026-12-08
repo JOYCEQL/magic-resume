@@ -7,7 +7,8 @@ import {
 } from "@/lib/templatePreview";
 
 export const useTemplateSnapshots = (locale: string | null | undefined) => {
-  const resolvedLocale = isTemplatePreviewLocale(locale) ? locale : "zh";
+  const resolvedLocale =
+    locale === "en" || locale === "ar" ? "en" : isTemplatePreviewLocale(locale) ? locale : "zh";
 
   const snapshotMap = useMemo(
     () =>

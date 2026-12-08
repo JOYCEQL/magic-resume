@@ -310,7 +310,9 @@
         "zh": "简体中文",
         "zhDesc": "Chinese (Simplified)",
         "en": "English",
-        "enDesc": "English (US)"
+        "enDesc": "English (US)",
+        "ar": "Arabic",
+        "arDesc": "Arabic (Modern Standard)"
       },
       "syncDirectory": {
         "title": "Local Backup Directory",

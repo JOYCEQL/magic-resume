@@ -31,7 +31,9 @@ const IframeTemplateViewer = () => {
     ? localeParam
     : isTemplatePreviewLocale(cookieLocale)
       ? cookieLocale
-      : "zh";
+      : localeParam === "ar" || cookieLocale === "ar"
+        ? "en"
+        : "zh";
   const isSnapshotMode = searchParams?.get("snapshot") === "1";
 
   const template = useMemo(() => {
@@ -54,6 +56,7 @@ const IframeTemplateViewer = () => {
     >
       <div
         {...{ [TEMPLATE_SNAPSHOT_ROOT_ATTRIBUTE]: "" }}
+        dir="ltr"
         className={cn(
           "bg-white relative origin-top-left",
           isSnapshotMode ? "" : "mx-auto"

@@ -644,7 +644,7 @@
       "title": "Export Resume",
       "subtitle": "Select the format you want to export your resume",
       "recommended": "Recommended",
-      "pdfDesc": "High-precision rendering with 100% format accuracy. Recommended for job applications.",
+      "pdfDesc": "High-precision rendering with 100% format accuracy, ideal for applications. Due to limited free server resources, it may be slow or fail at peak times—try off-peak or use Browser Print.",
       "longPagePdfDesc": "Renders the entire resume as an image in a custom-height, single-page PDF. Best for online preview and sharing; not recommended for printing, text selection, or ATS parsing.",
       "longPageImageDesc": "Exports the entire resume as a single tall PNG. Best for mobile preview, portfolios, and image uploads; not recommended for formal applications or printing.",
       "printDesc": "Use when the primary PDF export is unavailable; save as PDF via your browser's print dialog.",

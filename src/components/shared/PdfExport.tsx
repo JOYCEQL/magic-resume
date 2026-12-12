@@ -130,10 +130,10 @@ const ExportCard = ({
         </h3>
         <p
           className={cn(
-            "text-[13px] leading-relaxed line-clamp-3 transition-colors",
+            "text-[13px] leading-relaxed transition-colors",
             featured
               ? "text-muted-foreground/90 group-hover:text-foreground/80"
-              : "text-muted-foreground/75 group-hover:text-muted-foreground/90"
+              : "line-clamp-3 text-muted-foreground/75 group-hover:text-muted-foreground/90"
           )}
         >
           {description}

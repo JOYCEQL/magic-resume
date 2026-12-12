@@ -643,6 +643,7 @@
     "modal": {
       "title": "Export Resume",
       "subtitle": "Select the format you want to export your resume",
+      "recommended": "Recommended",
       "pdfDesc": "High-precision rendering with 100% format accuracy. Recommended for job applications.",
       "longPagePdfDesc": "Renders the entire resume as an image in a custom-height, single-page PDF. Best for online preview and sharing; not recommended for printing, text selection, or ATS parsing.",
       "longPageImageDesc": "Exports the entire resume as a single tall PNG. Best for mobile preview, portfolios, and image uploads; not recommended for formal applications or printing.",

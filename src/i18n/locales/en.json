@@ -647,7 +647,7 @@
       "pdfDesc": "High-precision rendering with 100% format accuracy. Recommended for job applications.",
       "longPagePdfDesc": "Renders the entire resume as an image in a custom-height, single-page PDF. Best for online preview and sharing; not recommended for printing, text selection, or ATS parsing.",
       "longPageImageDesc": "Exports the entire resume as a single tall PNG. Best for mobile preview, portfolios, and image uploads; not recommended for formal applications or printing.",
-      "printDesc": "Save via system print dialog. Use as a fallback or for custom margins.",
+      "printDesc": "Use when the primary PDF export is unavailable; save as PDF via your browser's print dialog.",
       "jsonDesc": "Export your resume data as JSON to backup or transfer between devices.",
       "markdownDesc": "Convert to plain Markdown text for easy sharing with AI models.",
       "privacyNotice": "Magic Resume promise never to collect, upload, or store any of your resume data. Your privacy is fully protected."

@@ -163,7 +163,7 @@ const EducationItem = ({ education }: { education: Education }) => {
           dragControls.start(event);
         }}
         className={cn(
-          "w-12 flex items-center justify-center border-r shrink-0 touch-none",
+          "w-12 flex items-center justify-center border-e shrink-0 touch-none",
           "dark:border-border",
           "border-border",
           expandedId === education.id
@@ -223,7 +223,7 @@ const EducationItem = ({ education }: { education: Education }) => {
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-2 ml-4 shrink-0">
+          <div className="flex items-center gap-2 ms-4 shrink-0">
             <Button
               variant="ghost"
               size="sm"

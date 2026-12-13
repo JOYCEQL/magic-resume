@@ -56,7 +56,7 @@ function PublicationItem({ item, expanded, onToggle, onChange, onDelete, onMove,
           aria-label={t("reorder")} title={t("reorder")} onPointerDown={(event) => controls.start(event)}>
           <GripVertical className="h-4 w-4" />
         </button>
-        <button type="button" className="min-w-0 flex-1 rounded px-1 py-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        <button type="button" className="min-w-0 flex-1 rounded px-1 py-2 text-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           aria-expanded={expanded} aria-controls={`${id}-content`} onClick={onToggle}>
           <span className={cn("block truncate text-sm font-medium", item.visible === false && "text-muted-foreground")}>{item.title || t("untitled")}</span>
           <span className="mt-1 block truncate text-xs text-muted-foreground">{[item.venue, item.date, item.status && t(`statuses.${item.status}`)].filter(Boolean).join(" · ") || t("itemHint")}</span>
@@ -137,7 +137,7 @@ function PublicationItem({ item, expanded, onToggle, onChange, onDelete, onMove,
                         {isSelected && <Check className="h-3 w-3 stroke-[2.5]" />}
                         <span>{author}</span>
                         {isOwner && !isSelected && (
-                          <span className="ml-0.5 rounded px-1 py-0.2 text-[10px] bg-muted text-muted-foreground font-normal">
+                          <span className="ms-0.5 rounded px-1 py-0.2 text-[10px] bg-muted text-muted-foreground font-normal">
                             {t("selfBadge")}
                           </span>
                         )}
@@ -170,8 +170,8 @@ function PublicationItem({ item, expanded, onToggle, onChange, onDelete, onMove,
               placeholder={t("placeholders.description")} rows={3} className="mt-3 min-h-[80px] resize-y" />
           </details>
           {count > 1 && <div className="flex gap-2 border-t border-border pt-3">
-            <Button variant="ghost" size="sm" className="text-xs text-muted-foreground" disabled={index === 0} onClick={() => onMove(-1)}><ArrowUp className="mr-1 h-3.5 w-3.5" />{t("moveUp")}</Button>
-            <Button variant="ghost" size="sm" className="text-xs text-muted-foreground" disabled={index === count - 1} onClick={() => onMove(1)}><ArrowDown className="mr-1 h-3.5 w-3.5" />{t("moveDown")}</Button>
+            <Button variant="ghost" size="sm" className="text-xs text-muted-foreground" disabled={index === 0} onClick={() => onMove(-1)}><ArrowUp className="me-1 h-3.5 w-3.5" />{t("moveUp")}</Button>
+            <Button variant="ghost" size="sm" className="text-xs text-muted-foreground" disabled={index === count - 1} onClick={() => onMove(1)}><ArrowDown className="me-1 h-3.5 w-3.5" />{t("moveDown")}</Button>
           </div>}
           </div>
           </motion.div>
@@ -207,7 +207,7 @@ export default function PublicationsPanel() {
           <BookOpen className="mx-auto mb-3 h-7 w-7 text-muted-foreground" aria-hidden="true" />
           <h3 className="text-sm font-medium">{t("emptyTitle")}</h3>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t("emptyDescription")}</p>
-          <Button onClick={add} className="mt-5"><Plus className="mr-2 h-4 w-4" />{t("addFirst")}</Button>
+          <Button onClick={add} className="mt-5"><Plus className="me-2 h-4 w-4" />{t("addFirst")}</Button>
         </div>
       ) : (
         <>
@@ -218,7 +218,7 @@ export default function PublicationsPanel() {
               onDelete={() => { save(items.filter((entry) => entry.id !== item.id)); if (expandedId === item.id) setExpandedId(null); }}
               onMove={(direction) => { const next = [...items]; [next[index], next[index + direction]] = [next[index + direction], next[index]]; save(next); }} />)}
           </Reorder.Group>
-          <Button onClick={add} variant="outline" className="w-full border-dashed"><Plus className="mr-2 h-4 w-4" />{t("add")}</Button>
+          <Button onClick={add} variant="outline" className="w-full border-dashed"><Plus className="me-2 h-4 w-4" />{t("add")}</Button>
         </>
       )}
     </div>

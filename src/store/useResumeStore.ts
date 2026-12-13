@@ -313,10 +313,10 @@ export const useResumeStore = create(
         let initialResumeData: any;
         if (isBlank) {
           initialResumeData =
-            locale === "en" ? blankResumeStateEn : blankResumeState;
+            (locale === "en" || locale === "ar") ? blankResumeStateEn : blankResumeState;
         } else {
           initialResumeData =
-            locale === "en" ? initialResumeStateEn : initialResumeState;
+            (locale === "en" || locale === "ar") ? initialResumeStateEn : initialResumeState;
         }
 
         const id = generateUUID();
@@ -330,7 +330,7 @@ export const useResumeStore = create(
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
           templateId: template?.id,
-          title: `${locale === "en" ? "New Resume" : "新建简历"} ${id.slice(
+          title: `${(locale === "en" || locale === "ar") ? "New Resume" : "新建简历"} ${id.slice(
             0,
             6
           )}`,
@@ -574,7 +574,7 @@ export const useResumeStore = create(
           ...structuredClone(originalResume),
           id: newId,
           title: `${originalResume.title} (${
-            locale === "en" ? "Copy" : "复制"
+            (locale === "en" || locale === "ar") ? "Copy" : "复制"
           })`,
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),

@@ -40,8 +40,8 @@ function PublicationsSection({ publications = [], globalSettings, children }: {
                 <div className="flex flex-wrap items-baseline gap-x-2 text-subtitleFont">
                   {item.venue && <span className="italic">{item.venue}</span>}
                   {status && <span>{item.venue && <span aria-hidden="true">· </span>}{status}</span>}
-                  {link && <a href={link} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()} className="underline underline-offset-2" aria-label={`${locale === "en" ? "Read paper" : "查看论文"}: ${item.title}`}>
-                    {new URL(link).hostname === "doi.org" ? "DOI" : locale === "en" ? "Paper" : "论文链接"}
+                  {link && <a href={link} target="_blank" rel="noopener noreferrer" onClick={(event) => event.stopPropagation()} className="underline underline-offset-2" aria-label={`${(locale === "en" || locale === "ar") ? "Read paper" : "查看论文"}: ${item.title}`}>
+                    {new URL(link).hostname === "doi.org" ? "DOI" : (locale === "en" || locale === "ar") ? "Paper" : "论文链接"}
                   </a>}
                 </div>
               )}

@@ -8,7 +8,7 @@ export const publicationStatusLabels: Record<"zh" | "en", Record<PublicationStat
 };
 
 export const getPublicationStatusLabel = (status: PublicationStatus, locale: string) =>
-  publicationStatusLabels[locale === "en" ? "en" : "zh"][status] || "";
+  publicationStatusLabels[locale === "en" || locale === "ar" ? "en" : "zh"][status] || "";
 
 /** Only link to HTTP(S), including bare DOIs and protocol-less web addresses. */
 export function getPublicationLink(value: string) {

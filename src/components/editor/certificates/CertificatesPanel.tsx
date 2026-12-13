@@ -116,7 +116,7 @@ const CertificatesPanel = () => {
                 ))}
 
                 <Button onClick={() => fileInputRef.current?.click()} className="w-full">
-                    <ImagePlus className="w-4 h-4 mr-2" />
+                    <ImagePlus className="w-4 h-4 me-2" />
                     {t("addButton")}
                 </Button>
             </Reorder.Group>

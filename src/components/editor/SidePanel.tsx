@@ -65,7 +65,7 @@ function SettingCard({
             {title}
           </span>
         </CardTitle>
-        {action && <div className="ml-auto">{action}</div>}
+        {action && <div className="ms-auto">{action}</div>}
       </CardHeader>
       <CardContent className="p-4">{children}</CardContent>
     </Card>
@@ -237,7 +237,7 @@ export function SidePanel({
                         setActiveSection(section.id);
                         onSectionCreated?.();
                       }}
-                      className="flex items-center gap-2 px-3 py-2 text-sm rounded-md hover:bg-accent transition-colors text-left"
+                      className="flex items-center gap-2 px-3 py-2 text-sm rounded-md hover:bg-accent transition-colors text-start"
                     >
                       <span className="text-lg"><SectionIcon icon={section.icon} /></span>
                       <span>{t(`layout.standardSections.${section.titleKey}`)}</span>
@@ -252,7 +252,7 @@ export function SidePanel({
                   {/* Add Custom Section */}
                   <button
                     onClick={handleCreateSection}
-                    className="flex items-center gap-2 px-3 py-2 text-sm rounded-md hover:bg-accent transition-colors text-left text-muted-foreground italic"
+                    className="flex items-center gap-2 px-3 py-2 text-sm rounded-md hover:bg-accent transition-colors text-start text-muted-foreground italic"
                   >
                     <Plus className="w-4 h-4" />
                     {t("layout.addCustomSectionOption")}
@@ -285,7 +285,7 @@ export function SidePanel({
 
               {!THEME_COLORS.includes(themeColor) && (
                 <div
-                  className="w-2.5 h-2.5 rounded-full ml-0.5 border border-primary/20 shadow-sm"
+                  className="w-2.5 h-2.5 rounded-full ms-0.5 border border-primary/20 shadow-sm"
                   style={{ backgroundColor: themeColor }}
                 />
               )}
@@ -521,7 +521,7 @@ export function SidePanel({
                       }}
                       className="h-full w-12 border-0 text-center focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
                     />
-                    <div className="flex flex-col border-l border-input">
+                    <div className="flex flex-col border-s border-input">
                       <button
                         type="button"
                         className="flex h-4 w-8 items-center justify-center border-b border-input bg-transparent text-muted-foreground hover:bg-accent"
@@ -578,7 +578,7 @@ export function SidePanel({
                       </button>
                     </div>
                   </div>
-                  <span className="ml-1 text-sm text-muted-foreground">
+                  <span className="ms-1 text-sm text-muted-foreground">
                     px
                   </span>
                 </div>
@@ -616,7 +616,7 @@ export function SidePanel({
                       }}
                       className="h-full w-12 border-0 text-center focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
                     />
-                    <div className="flex flex-col border-l border-input">
+                    <div className="flex flex-col border-s border-input">
                       <button
                         type="button"
                         className="flex h-4 w-8 items-center justify-center border-b border-input bg-transparent text-muted-foreground hover:bg-accent"
@@ -675,7 +675,7 @@ export function SidePanel({
                       </button>
                     </div>
                   </div>
-                  <span className="ml-1 text-sm text-muted-foreground">
+                  <span className="ms-1 text-sm text-muted-foreground">
                     px
                   </span>
                 </div>
@@ -713,7 +713,7 @@ export function SidePanel({
                       }}
                       className="h-full w-12 border-0 text-center focus-visible:ring-0 focus-visible:ring-offset-0 no-spinner"
                     />
-                    <div className="flex flex-col border-l border-input">
+                    <div className="flex flex-col border-s border-input">
                       <button
                         type="button"
                         className="flex h-4 w-8 items-center justify-center border-b border-input bg-transparent text-muted-foreground hover:bg-accent"
@@ -772,7 +772,7 @@ export function SidePanel({
                       </button>
                     </div>
                   </div>
-                  <span className="ml-1 text-sm text-muted-foreground">
+                  <span className="ms-1 text-sm text-muted-foreground">
                     px
                   </span>
                 </div>
@@ -839,7 +839,7 @@ export function SidePanel({
               <Select
                 value={
                   normalizeDateFormat(globalSettings?.dateFormat) ??
-                  (locale === "en" ? "MM/YYYY" : "YYYY/MM")
+                  ((locale === "en" || locale === "ar") ? "MM/YYYY" : "YYYY/MM")
                 }
                 onValueChange={(value) =>
                   updateGlobalSettings({

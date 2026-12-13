@@ -223,7 +223,7 @@ const BasicFieldRow: React.FC<BasicFieldRowProps> = React.memo(
                 onChange={(icon) => onIconChange(field.key, icon)}
               />
             )}
-            <div className="w-14 shrink-0 ml-1 text-sm font-medium text-foreground">
+            <div className="w-14 shrink-0 ms-1 text-sm font-medium text-foreground">
               {labelText}
             </div>
             <div className="relative flex-1 min-w-0">
@@ -233,11 +233,11 @@ const BasicFieldRow: React.FC<BasicFieldRowProps> = React.memo(
                 onChange={(nextValue) => onValueChange(field.key, nextValue)}
                 placeholder={`请输入${field.label}`}
                 type={field.type}
-                className={field.key === "email" ? "pr-12" : undefined}
+                className={field.key === "email" ? "pe-12" : undefined}
               />
               {field.key === "email" && (
                 <div
-                  className="absolute right-1 top-1/2 flex h-5 -translate-y-1/2 items-center border-l border-border pl-1"
+                  className="absolute end-1 top-1/2 flex h-5 -translate-y-1/2 items-center border-s border-border ps-1"
                   onPointerDown={(event) => event.stopPropagation()}
                 >
                   <TooltipProvider delayDuration={300}>
@@ -583,7 +583,7 @@ const BasicPanel: React.FC = () => {
                     transition={{ delay: 0.2 }}
                   >
                     <Button onClick={addCustomField} className="w-full mt-4">
-                      <PlusCircle className="w-4 h-4 mr-2" />
+                      <PlusCircle className="w-4 h-4 me-2" />
                       {t("customFields.addButton")}
                     </Button>
                   </motion.div>
@@ -611,7 +611,7 @@ const BasicPanel: React.FC = () => {
                     </div>
 
                     <div className="mt-4">
-                      <div className="flex items-center ml-3 space-x-2">
+                      <div className="flex items-center ms-3 space-x-2">
                         <div className=" w-[110px]">Access Token</div>
                         <Input
                           placeholder="请输入github access token"
@@ -625,7 +625,7 @@ const BasicPanel: React.FC = () => {
                           }
                         />
                       </div>
-                      <div className="flex items-center ml-3 mt-4 space-x-2">
+                      <div className="flex items-center ms-3 mt-4 space-x-2">
                         <div className="w-[110px]">UseName</div>
                         <Input
                           className="flex-1"

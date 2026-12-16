@@ -981,14 +981,25 @@
       "expand": "Expand paper",
       "collapse": "Collapse paper",
       "reorder": "Drag to reorder",
-      "moveUp": "Move up",
-      "moveDown": "Move down",
       "authorsHint": "List authors in order, separated by semicolons, commas or newlines. Add * after equal contributors.",
       "selectSelf": "Select self",
       "selectSelfHint": "Click your name below to bold it on your resume",
       "clearHighlight": "Clear highlight",
       "selfBadge": "You",
       "invalidLink": "Enter a valid web address or DOI, such as https://arxiv.org/abs/… or 10.1234/…",
+      "layout": {
+        "title": "Layout style",
+        "stacked": {
+          "label": "Stacked",
+          "hint": "Multi-line blocks for CS & engineering"
+        },
+        "compact": {
+          "label": "Citation",
+          "hint": "Numbered compact format for academic CVs"
+        },
+        "groupByStatus": "Group by status",
+        "groupByStatusHint": "Separate published work from preprints / under review"
+      },
       "labels": {
         "title": "Paper title",
         "authors": "Authors",
@@ -1003,9 +1014,9 @@
         "title": "e.g. Multimodal Representation Learning in Low-Resource Settings",
         "authors": "e.g. Alex Lin*; Jamie Wang*; Ming Chen",
         "highlightedAuthor": "e.g. Alex Lin",
-        "venue": "e.g. NeurIPS 2025 / IEEE TPAMI",
+        "venue": "e.g. NeurIPS 2025 / J Hepatol. 2026;84(3):512-526",
         "link": "https://… or 10.xxxx/…",
-        "description": "e.g. * Equal contribution. Designed the model and led experimental evaluation."
+        "description": "e.g. [IF: 26.8] or (Under review at Cancer Cell) — short notes appear inline in Citation layout"
       },
       "statuses": {
         "none": "Not shown",

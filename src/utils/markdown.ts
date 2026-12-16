@@ -2,7 +2,22 @@ import TurndownService from "turndown";
 import { DEFAULT_FIELD_ORDER } from "@/config";
 import { getCustomFieldDisplayText, getCustomFieldHref, shouldShowCustomFieldLabelPrefix } from "@/lib/customField";
 import { getProjectLinkMeta } from "@/lib/projectLink";
-import { getAuthorDelimiter, getPublicationAuthors, getPublicationLink, getPublicationStatusLabel, hasPublicationContent } from "@/lib/publication";
+import {
+  endsWithTerminalPunctuation,
+  getAuthorDelimiter,
+  getPublicationAuthors,
+  getPublicationDoi,
+  getPublicationGroupHeading,
+  getPublicationLink,
+  getPublicationStatusLabel,
+  groupPublicationsByStatus,
+  hasDateInVenue,
+  hasPublicationContent,
+  isInlinePublicationNote,
+  normalizePublicationLayout,
+  splitVenueCitation,
+  withTrailingPeriod,
+} from "@/lib/publication";
 import { BasicFieldType, BasicInfo, CustomItem, MenuSection, ResumeData, ResumeDateFormat } from "@/types/resume";
 import { formatDateRange, formatDateString, normalizeDateFormat } from "@/lib/utils";
 
@@ -300,19 +315,82 @@ const renderCertificateSection = (title: string, resume: ResumeData) => {
 const escapeMarkdownText = (text: string) => text.replace(/([\\`*_{}\[\]<>#])/g, "\\$1");
 
 const renderPublicationsSection = (title: string, resume: ResumeData, dateContext: MarkdownDateContext, locale = "en") => {
-  const blocks = (resume.publications ?? [])
-    .filter((item) => item.visible !== false && hasPublicationContent(item))
-    .map((item) => {
-      const delimiter = getAuthorDelimiter(item.authors);
-      const authors = getPublicationAuthors(item.authors, item.highlightedAuthor)
-        .map(({ name, highlighted }) => highlighted ? `**${escapeMarkdownText(name)}**` : escapeMarkdownText(name)).join(delimiter);
-      const date = dateContext.dateFormat ? applyDateFormat(normalizeText(item.date), dateContext) : item.date;
-      const meta = [item.venue, date, getPublicationStatusLabel(item.status, locale)].filter(Boolean).map(escapeMarkdownText).join(" | ");
-      const link = getPublicationLink(item.link);
-      return [item.title && `### ${escapeMarkdownText(item.title)}`, authors, meta, link && `[${locale === "en" ? "Paper" : "论文链接"}](<${link.replace(/</g, "%3C").replace(/>/g, "%3E")}>)`, escapeMarkdownText(item.description)]
-        .filter(Boolean).join("\n\n");
-    });
-  return blocks.length ? `## ${title}\n\n${blocks.join("\n\n")}` : "";
+  const visibleItems = (resume.publications ?? [])
+    .filter((item) => item.visible !== false && hasPublicationContent(item));
+  if (!visibleItems.length) return "";
+
+  const layout = normalizePublicationLayout(resume.globalSettings?.publicationLayout);
+  const groups = groupPublicationsByStatus(visibleItems, Boolean(resume.globalSettings?.publicationGroupByStatus));
+
+  const renderItem = (item: NonNullable<ResumeData["publications"]>[number], index: number) => {
+    const delimiter = getAuthorDelimiter(item.authors);
+    const authorItems = getPublicationAuthors(item.authors, item.highlightedAuthor);
+    const authors = authorItems
+      .map(({ name, highlighted }) => highlighted ? `**${escapeMarkdownText(name)}**` : escapeMarkdownText(name)).join(delimiter);
+    const date = dateContext.dateFormat ? applyDateFormat(normalizeText(item.date), dateContext) : item.date;
+    const link = getPublicationLink(item.link);
+    const safeLink = link ? link.replace(/</g, "%3C").replace(/>/g, "%3E") : "";
+
+    if (layout === "compact") {
+      const doi = getPublicationDoi(item.link);
+      const compactStatus = item.status && item.status !== "published" ? getPublicationStatusLabel(item.status, locale) : "";
+      const venue = item.venue.trim();
+      const showDate = !!date && !hasDateInVenue(venue, date);
+      const description = item.description.trim();
+      const inlineNote = isInlinePublicationNote(description);
+
+      const parts: string[] = [];
+      if (authors) {
+        const lastAuthor = authorItems[authorItems.length - 1]?.name ?? "";
+        parts.push(endsWithTerminalPunctuation(lastAuthor) ? authors : `${authors}.`);
+      }
+      if (item.title.trim()) {
+        parts.push(escapeMarkdownText(withTrailingPeriod(item.title)));
+      }
+      if (venue || compactStatus) {
+        const { journal, citationDetail } = splitVenueCitation(venue);
+        const journalPart = journal
+          ? `*${escapeMarkdownText(compactStatus && !citationDetail ? journal : withTrailingPeriod(journal))}*`
+          : "";
+        const detailPart = citationDetail
+          ? escapeMarkdownText(compactStatus ? citationDetail : withTrailingPeriod(citationDetail))
+          : "";
+        const statusPart = compactStatus ? `\\[${escapeMarkdownText(compactStatus)}\\].` : "";
+        parts.push([journalPart, detailPart, statusPart].filter(Boolean).join(" "));
+      }
+      if (showDate) {
+        parts.push(escapeMarkdownText(withTrailingPeriod(date)));
+      }
+      if (inlineNote) {
+        parts.push(escapeMarkdownText(description));
+      }
+      if (safeLink) {
+        parts.push(
+          doi
+            ? `[doi: ${escapeMarkdownText(doi)}](<${safeLink}>)`
+            : `[${locale === "en" ? "Paper" : "论文链接"}](<${safeLink}>)`
+        );
+      }
+
+      const mainLine = `${index + 1}. ${parts.join(" ")}`;
+      if (description && !inlineNote) {
+        return `${mainLine}\n\n   ${escapeMarkdownText(description)}`;
+      }
+      return mainLine;
+    }
+
+    const meta = [item.venue, date, getPublicationStatusLabel(item.status, locale)].filter(Boolean).map(escapeMarkdownText).join(" | ");
+    return [item.title && `### ${escapeMarkdownText(item.title)}`, authors, meta, safeLink && `[${locale === "en" ? "Paper" : "论文链接"}](<${safeLink}>)`, escapeMarkdownText(item.description)]
+      .filter(Boolean).join("\n\n");
+  };
+
+  const groupBlocks = groups.map((group) => {
+    const heading = getPublicationGroupHeading(group.key, locale);
+    const itemsText = group.items.map(renderItem).join(layout === "compact" ? "\n" : "\n\n");
+    return heading ? `### ${heading}\n\n${itemsText}` : itemsText;
+  });
+
+  return `## ${title}\n\n${groupBlocks.join("\n\n")}`;
 };
 
 const renderCustomSection = (title: string, items: CustomItem[], dateContext: MarkdownDateContext) => {

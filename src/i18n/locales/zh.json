@@ -935,14 +935,25 @@
       "expand": "展开论文",
       "collapse": "收起论文",
       "reorder": "拖动排序",
-      "moveUp": "上移",
-      "moveDown": "下移",
       "authorsHint": "按署名顺序填写，用分号、逗号或换行分隔；共同一作可在姓名后加 *。",
       "selectSelf": "选择本人",
       "selectSelfHint": "点击下方名字在简历中加粗",
       "clearHighlight": "清除加粗",
       "selfBadge": "本人",
       "invalidLink": "请输入有效的网址或 DOI，例如 https://arxiv.org/abs/… 或 10.1234/…",
+      "layout": {
+        "title": "排版样式",
+        "stacked": {
+          "label": "分行样式",
+          "hint": "清晰分层，适合计算机等方向"
+        },
+        "compact": {
+          "label": "学术引用",
+          "hint": "编号紧凑，适合生医化材等理工科"
+        },
+        "groupByStatus": "按发表状态分组",
+        "groupByStatusHint": "自动区分已发表与在投 / 预印本"
+      },
       "labels": {
         "title": "论文标题",
         "authors": "作者",
@@ -957,9 +968,9 @@
         "title": "例如：面向低资源场景的多模态表示学习",
         "authors": "例如：林知远*; 王晓*; 陈明",
         "highlightedAuthor": "例如：林知远",
-        "venue": "例如：NeurIPS 2025 / IEEE TPAMI",
+        "venue": "例如：NeurIPS 2025 / J Hepatol. 2026;84(3):512-526",
         "link": "https://… 或 10.xxxx/…",
-        "description": "例如：* 共同第一作者。负责模型设计与实验验证。"
+        "description": "例如：[SCI 一区, IF: 26.8] 或 共同第一作者（短说明将在学术引用模式中行内展示）"
       },
       "statuses": {
         "none": "不显示",

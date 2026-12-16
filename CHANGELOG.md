@@ -1,5 +1,31 @@
 # Changelog
 
+## v2.0.13
+
+[compare changes](https://github.com/JOYCEQL/magic-resume/compare/v2.0.12...v2.0.13)
+
+### 🚀 Enhancements
+
+- Add compact academic citation layout, optional status grouping, and unified editor item controls for the publications module ([73b0f32](https://github.com/JOYCEQL/magic-resume/commit/73b0f32), [#404](https://github.com/JOYCEQL/magic-resume/issues/404)).
+- Add AI Markdown resume import and refine the import dialog experience ([718b20a](https://github.com/JOYCEQL/magic-resume/commit/718b20a)).
+- Integrate OrcaRouter as a first-class AI provider with API-key and OAuth 2.0 + PKCE authentication and model management ([2c2d4a2](https://github.com/JOYCEQL/magic-resume/commit/2c2d4a2), [159724f](https://github.com/JOYCEQL/magic-resume/commit/159724f), [a331a12](https://github.com/JOYCEQL/magic-resume/commit/a331a12), [#390](https://github.com/JOYCEQL/magic-resume/pull/390)).
+- Support custom logos for education and experience entries along with remote school logo search ([9873422](https://github.com/JOYCEQL/magic-resume/commit/9873422), [#373](https://github.com/JOYCEQL/magic-resume/pull/373)).
+- Highlight primary and fallback PDF export options with recommended badges and guidance ([4f195df](https://github.com/JOYCEQL/magic-resume/commit/4f195df), [d043869](https://github.com/JOYCEQL/magic-resume/commit/d043869)).
+- Integrate OfferIN AI partnership landing page, AtomGit repository link, and Chinese contact popover ([d4ccc23](https://github.com/JOYCEQL/magic-resume/commit/d4ccc23), [8f9445d](https://github.com/JOYCEQL/magic-resume/commit/8f9445d), [5b44756](https://github.com/JOYCEQL/magic-resume/commit/5b44756)).
+
+### ⚡ Performance
+
+- Load resume fonts on demand via verified local WOFF2 Unicode subsets ([ad36581](https://github.com/JOYCEQL/magic-resume/commit/ad36581), [6860b08](https://github.com/JOYCEQL/magic-resume/commit/6860b08)).
+- Lazy-load templates, editor panels, and optional dialogs, and preload the resume editor ([4e14803](https://github.com/JOYCEQL/magic-resume/commit/4e14803), [ff06cfe](https://github.com/JOYCEQL/magic-resume/commit/ff06cfe)).
+- Prerender landing pages and optimize typing responsiveness, preview measurement, and template previews ([ffec160](https://github.com/JOYCEQL/magic-resume/commit/ffec160), [7f9b6d5](https://github.com/JOYCEQL/magic-resume/commit/7f9b6d5), [35f1ccb](https://github.com/JOYCEQL/magic-resume/commit/35f1ccb)).
+
+### 🩹 Fixes
+
+- Add PDF export retries, image proxy fallback, font-face/CORS headers, and print rounding space for one-page resumes ([4168e16](https://github.com/JOYCEQL/magic-resume/commit/4168e16), [92f4243](https://github.com/JOYCEQL/magic-resume/commit/92f4243), [a300862](https://github.com/JOYCEQL/magic-resume/commit/a300862)).
+- Support continuing ordered list numbering and prevent Tiptap stylesheet 404s in production ([bc00737](https://github.com/JOYCEQL/magic-resume/commit/bc00737), [4f6a2d0](https://github.com/JOYCEQL/magic-resume/commit/4f6a2d0)).
+- Persist resumes incrementally without losing failed writes and keep the route tree mounted when leaving the landing page ([dd67145](https://github.com/JOYCEQL/magic-resume/commit/dd67145), [c34261f](https://github.com/JOYCEQL/magic-resume/commit/c34261f)).
+- Disable email underlines by default, leave resume logos empty by default, and align one-page toggle controls ([6bf4005](https://github.com/JOYCEQL/magic-resume/commit/6bf4005), [99dc3d9](https://github.com/JOYCEQL/magic-resume/commit/99dc3d9), [b6d1c88](https://github.com/JOYCEQL/magic-resume/commit/b6d1c88)).
+
 ## v2.0.12
 
 [compare changes](https://github.com/JOYCEQL/magic-resume/compare/v2.0.11...v2.0.12)

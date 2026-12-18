@@ -1,0 +1,123 @@
+{
+  "id": "replace-with-stable-uuid",
+  "title": "张三的产品经理简历",
+  "createdAt": "2026-01-01T00:00:00.000Z",
+  "updatedAt": "2026-01-01T00:00:00.000Z",
+  "templateId": "classic",
+  "basic": {
+    "name": "张三",
+    "title": "产品经理",
+    "employementStatus": "在职",
+    "email": "zhangsan@example.com",
+    "phone": "13800000000",
+    "location": "上海",
+    "birthDate": "",
+    "fieldOrder": [
+      { "id": "1", "key": "name", "label": "姓名", "type": "text", "visible": true },
+      { "id": "2", "key": "title", "label": "职位", "type": "text", "visible": true },
+      { "id": "3", "key": "employementStatus", "label": "状态", "type": "text", "visible": true },
+      { "id": "4", "key": "birthDate", "label": "生日", "type": "date", "visible": false },
+      { "id": "5", "key": "email", "label": "邮箱", "type": "text", "visible": true },
+      { "id": "6", "key": "phone", "label": "电话", "type": "text", "visible": true },
+      { "id": "7", "key": "location", "label": "所在地", "type": "text", "visible": true }
+    ],
+    "icons": {
+      "email": "Mail",
+      "phone": "Phone",
+      "birthDate": "CalendarRange",
+      "employementStatus": "Briefcase",
+      "location": "MapPin"
+    },
+    "photoConfig": {
+      "width": 90,
+      "height": 120,
+      "aspectRatio": "3:4",
+      "borderRadius": "medium",
+      "customBorderRadius": 0,
+      "visible": true
+    },
+    "customFields": [
+      {
+        "id": "portfolio",
+        "label": "作品集",
+        "value": "https://example.com",
+        "icon": "Globe",
+        "visible": true,
+        "custom": true,
+        "displayLabel": false
+      }
+    ],
+    "photo": "",
+    "githubKey": "",
+    "githubUseName": "",
+    "githubContributionsVisible": false,
+    "layout": "left"
+  },
+  "education": [
+    {
+      "id": "education-1",
+      "school": "示例大学",
+      "major": "计算机科学与技术",
+      "degree": "本科",
+      "startDate": "2016-09",
+      "endDate": "2020-06",
+      "gpa": "",
+      "description": "<ul><li>主修产品设计与数据分析相关课程</li></ul>",
+      "visible": true,
+      "logo": ""
+    }
+  ],
+  "experience": [
+    {
+      "id": "experience-1",
+      "company": "示例科技公司",
+      "position": "产品经理",
+      "date": "2022.07 - 至今",
+      "details": "<ul><li>负责核心产品的需求分析、路线图规划与跨团队交付</li><li>通过用户研究和数据分析推动关键流程转化率提升 20%</li></ul>",
+      "visible": true,
+      "logo": ""
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-1",
+      "name": "企业协作平台",
+      "role": "产品负责人",
+      "date": "2023.01 - 2023.12",
+      "description": "<ul><li>完成从问题定义、方案设计到上线复盘的完整流程</li><li>协调设计、研发和运营团队按期交付</li></ul>",
+      "visible": true,
+      "link": "https://example.com/project",
+      "linkLabel": "项目介绍"
+    }
+  ],
+  "skillContent": "<ul><li><p>产品能力：需求分析、用户研究、路线图规划</p></li><li><p>数据能力：SQL、漏斗分析、A/B 测试</p></li></ul>",
+  "selfEvaluationContent": "<p>关注用户价值与业务结果，能够推动跨职能团队高效协作。</p>",
+  "publications": [],
+  "certificates": [],
+  "customData": {},
+  "activeSection": "basic",
+  "draggingProjectId": null,
+  "menuSections": [
+    { "id": "basic", "title": "基本信息", "icon": "👤", "enabled": true, "order": 0 },
+    { "id": "skills", "title": "专业技能", "icon": "⚡", "enabled": true, "order": 1 },
+    { "id": "experience", "title": "工作经验", "icon": "💼", "enabled": true, "order": 2 },
+    { "id": "projects", "title": "项目经历", "icon": "🚀", "enabled": true, "order": 3 },
+    { "id": "education", "title": "教育经历", "icon": "🎓", "enabled": true, "order": 4 },
+    { "id": "selfEvaluation", "title": "自我评价", "icon": "📝", "enabled": true, "order": 5 }
+  ],
+  "globalSettings": {
+    "baseFontSize": 16,
+    "pagePadding": 32,
+    "paragraphSpacing": 12,
+    "lineHeight": 1.5,
+    "sectionSpacing": 10,
+    "headerSize": 18,
+    "subheaderSize": 16,
+    "useIconMode": true,
+    "themeColor": "#000000",
+    "centerSubtitle": true,
+    "flexibleHeaderLayout": false,
+    "autoOnePage": false,
+    "dateFormat": "YYYY/MM"
+  }
+}

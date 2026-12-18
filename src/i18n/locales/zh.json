@@ -190,6 +190,13 @@
       "untitled": "未命名简历",
       "importSuccess": "配置导入成功",
       "importError": "配置导入失败，请检查文件格式",
+      "reload": {
+        "action": "重新读取目录",
+        "confirmTitle": "重新读取整个备份目录？",
+        "confirmDescription": "网页中有尚未保存到文件的修改。继续后将以磁盘 JSON 为准覆盖对应简历，未保存的修改会丢失。",
+        "confirm": "以文件为准重新读取",
+        "result": "读取完成：新增 {added}，更新 {updated}，跳过 {skipped}，失败 {failed}"
+      },
       "importDialog": {
         "description": "选择导入方式，AI 识别结果会在创建简历前供你确认。",
         "markdownTitle": "导入 Markdown",
@@ -1256,6 +1263,20 @@
       "enabled": "已开启一页纸模式",
       "disabled": "已关闭一页纸模式",
       "cannotFit": "已缩小至 90%，内容仍超出一页，PDF 将保留多页。可精简内容，或调整字号、间距和页边距。"
+    },
+    "reload": {
+      "action": "重新读取",
+      "tooltip": "从本地 JSON 重新读取当前简历",
+      "changed": "检测到磁盘文件已被修改",
+      "success": "已从磁盘文件重新读取当前简历",
+      "unchanged": "文件内容没有变化",
+      "not-configured": "尚未配置本地备份目录，或当前没有读取权限",
+      "not-found": "找不到当前简历对应的 JSON 文件",
+      "invalid": "文件格式无效，或文件 ID 与当前简历不一致",
+      "error": "读取文件失败，请检查目录权限",
+      "confirmTitle": "以磁盘文件覆盖当前修改？",
+      "confirmDescription": "当前网页有尚未保存到文件的修改。继续后将以磁盘 JSON 为准，未保存的修改会丢失。",
+      "confirm": "以文件为准重新读取"
     },
     "backup": {
       "configured": "已备份",

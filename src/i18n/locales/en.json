@@ -189,6 +189,13 @@
       "untitled": "Untitled Resume",
       "importSuccess": "Configuration imported successfully",
       "importError": "Import failed, please check the file format",
+      "reload": {
+        "action": "Reload Directory",
+        "confirmTitle": "Reload the entire backup directory?",
+        "confirmDescription": "Some browser changes have not been saved to disk. Continuing will replace the corresponding resumes with their JSON files and discard those unsaved changes.",
+        "confirm": "Reload from Files",
+        "result": "Reload complete: {added} added, {updated} updated, {skipped} skipped, {failed} failed"
+      },
       "importDialog": {
         "description": "Choose an import method. Review AI-extracted content before creating a resume.",
         "markdownTitle": "Import Markdown",
@@ -716,6 +723,20 @@
       "enabled": "One page mode enabled",
       "disabled": "One page mode disabled",
       "cannotFit": "Scaled to 90%, but the content still exceeds one page. The PDF will keep multiple pages. Shorten the content or adjust font size, spacing and margins."
+    },
+    "reload": {
+      "action": "Reload",
+      "tooltip": "Reload the current resume from its local JSON file",
+      "changed": "The disk file has been modified",
+      "success": "Current resume reloaded from disk",
+      "unchanged": "The file content has not changed",
+      "not-configured": "No backup directory is configured, or read permission is unavailable",
+      "not-found": "The JSON file for the current resume was not found",
+      "invalid": "The file is invalid or its ID does not match the current resume",
+      "error": "Failed to read the file. Check directory permissions.",
+      "confirmTitle": "Replace current changes with the disk file?",
+      "confirmDescription": "Some browser changes have not been saved to disk. Continuing will use the JSON file and discard those unsaved changes.",
+      "confirm": "Reload from File"
     },
     "backup": {
       "configured": "Backed up",

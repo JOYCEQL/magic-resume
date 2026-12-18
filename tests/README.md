@@ -91,6 +91,12 @@ are rejected before any exchange. Install the browsers with `pnpm exec playwrigh
 Set `TEST_BASE_URL` to target another local port. The suite uses isolated browser
 storage and intercepted API responses; it does not authorize a real account.
 
+## Resume file synchronization
+
+Run the Node tests with `pnpm test:resume-file-sync`. They cover forced manual reloads, ID mismatch protection, unchanged content, partial directory failures, and duplicate IDs.
+
+With a production server running, use `pnpm test:resume-file-sync-ui` for the workbench reload button, repeated no-change reads, focus change notifications, and dashboard directory reloads. The browser suite uses an isolated in-memory directory fixture and does not touch real resume files. Install Chromium with `pnpm install:playwright`, or set `TEST_BROWSER_CHANNEL=msedge` / `chrome` to use an installed browser. Set `TEST_BASE_URL` when the server is not on port 3000.
+
 ## Mobile workbench regression
 
 With a production server running (`pnpm build && pnpm start`), install both

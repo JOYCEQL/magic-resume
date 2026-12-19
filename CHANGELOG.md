@@ -1,5 +1,19 @@
 # Changelog
 
+## v2.0.14
+
+[compare changes](https://github.com/JOYCEQL/magic-resume/compare/v2.0.13...v2.0.14)
+
+### 🚀 Enhancements
+
+- Support reloading the current resume and scanning the entire local backup directory in place without creating duplicate resume IDs, with external file change notifications on focus ([0ee7898](https://github.com/JOYCEQL/magic-resume/commit/0ee7898), [#407](https://github.com/JOYCEQL/magic-resume/pull/407), [#403](https://github.com/JOYCEQL/magic-resume/issues/403)).
+- Add reusable confirmation dialogs before manual file or directory reloads with clear unsaved-change warnings ([4248030](https://github.com/JOYCEQL/magic-resume/commit/4248030)).
+- Add the `magic-resume-json` agent skill, schema reference, template, and Python validator for local AI workflows ([b4db4a6](https://github.com/JOYCEQL/magic-resume/commit/b4db4a6), [4b86daa](https://github.com/JOYCEQL/magic-resume/commit/4b86daa)).
+
+### 🩹 Fixes
+
+- Show editor reload controls only when a backup directory is configured, check permissions silently on window focus, prime the file version baseline on editor load, and surface directory sync errors and failed filenames ([4b86daa](https://github.com/JOYCEQL/magic-resume/commit/4b86daa)).
+
 ## v2.0.13
 
 [compare changes](https://github.com/JOYCEQL/magic-resume/compare/v2.0.12...v2.0.13)

@@ -110,7 +110,7 @@ function PublicationItem({ item, expanded, onToggle, onChange, onDelete }: {
               {[item.venue, item.date, item.status && t(`statuses.${item.status}`)].filter(Boolean).join(" · ") || t("itemHint")}
             </p>
           </div>
-          <div className="flex items-center gap-2 ml-4 shrink-0">
+          <div className="flex items-center gap-2 ms-4 shrink-0">
             <Button
               variant="ghost"
               size="sm"

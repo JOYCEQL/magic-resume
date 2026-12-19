@@ -40,16 +40,7 @@ import { requestPdfImport, pdfImportErrorMessage } from "@/lib/pdf-import-client
 import { ResumeImportError, validateResume, type ImportedResumeContent } from "@/lib/resume-import-schema";
 import { ResumeImportPreview } from "./ResumeImportPreview";
 import { MarkdownImportDialog } from "./MarkdownImportDialog";
-import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogCancel,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import ConfirmDialog from "@/components/shared/ConfirmDialog";
 const PDF_IMAGE_QUALITY = 0.82;
 const PDF_MAX_IMAGE_WIDTH = 1600;
 type PendingImport = { content: ImportedResumeContent; fileName: string; source: "pdf" | "markdown"; warnings: string[] };
@@ -87,7 +78,7 @@ export const ResumeWorkbench = () => {
     const [isImportDialogOpen, setIsImportDialogOpen] = useState(false);
     const [isImporting, setIsImporting] = useState(false);
     const [isSyncing, setIsSyncing] = useState(false);
-    const [showDirectorySyncConfirm, setShowDirectorySyncConfirm] = useState(false);
+    const [directorySyncConfirmMode, setDirectorySyncConfirmMode] = useState<"default" | "unsaved" | null>(null);
     const jsonFileInputRef = useRef<HTMLInputElement>(null);
     const pdfFileInputRef = useRef<HTMLInputElement>(null);
 
@@ -141,11 +132,9 @@ export const ResumeWorkbench = () => {
 
     const requestDirectorySync = () => {
         if (isSyncing) return;
-        if (getPendingResumeSyncIds().length > 0) {
-            setShowDirectorySyncConfirm(true);
-            return;
-        }
-        void performDirectorySync();
+        setDirectorySyncConfirmMode(
+            getPendingResumeSyncIds().length > 0 ? "unsaved" : "default"
+        );
     };
 
     const handleCreateFromModal = (templateId: string | null) => {
@@ -488,22 +477,29 @@ export const ResumeWorkbench = () => {
                     setPendingImport(null);
                 }} onConfirm={confirmImport} />
                 <MarkdownImportDialog key={markdownDraftKey} open={isMarkdownDialogOpen} connection={markdownConnection} onOpenChange={setIsMarkdownDialogOpen} onConfigure={() => router.push("/app/dashboard/ai")} onParsed={(content, fileName, warnings) => setPendingImport({ content, fileName, warnings, source: "markdown" })} />
-                <AlertDialog open={showDirectorySyncConfirm} onOpenChange={setShowDirectorySyncConfirm}>
-                    <AlertDialogContent>
-                        <AlertDialogHeader>
-                            <AlertDialogTitle>{t("dashboard.resumes.reload.confirmTitle")}</AlertDialogTitle>
-                            <AlertDialogDescription>
-                                {t("dashboard.resumes.reload.confirmDescription")}
-                            </AlertDialogDescription>
-                        </AlertDialogHeader>
-                        <AlertDialogFooter>
-                            <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
-                            <AlertDialogAction onClick={() => void performDirectorySync()}>
-                                {t("dashboard.resumes.reload.confirm")}
-                            </AlertDialogAction>
-                        </AlertDialogFooter>
-                    </AlertDialogContent>
-                </AlertDialog>
+                <ConfirmDialog
+                    open={directorySyncConfirmMode !== null}
+                    onOpenChange={(open) => {
+                        if (!open) setDirectorySyncConfirmMode(null);
+                    }}
+                    title={t(
+                        directorySyncConfirmMode === "unsaved"
+                            ? "dashboard.resumes.reload.unsavedConfirmTitle"
+                            : "dashboard.resumes.reload.confirmTitle"
+                    )}
+                    description={t(
+                        directorySyncConfirmMode === "unsaved"
+                            ? "dashboard.resumes.reload.unsavedConfirmDescription"
+                            : "dashboard.resumes.reload.confirmDescription"
+                    )}
+                    cancelLabel={t("common.cancel")}
+                    confirmLabel={t("dashboard.resumes.reload.confirm")}
+                    destructive={directorySyncConfirmMode === "unsaved"}
+                    onConfirm={() => {
+                        setDirectorySyncConfirmMode(null);
+                        void performDirectorySync();
+                    }}
+                />
 
                 <ImportResumeDialog
                     modelLabel={isPdfImportConfigured(pdfConnection) && pdfConnection ? modelDisplayName(pdfConnection) : t("dashboard.resumes.importDialog.modelNotConfigured")}

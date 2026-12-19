@@ -88,6 +88,8 @@ test("Agent edits can be reloaded in the workbench and from the dashboard", asyn
       disk.lastModified += 1000;
     });
     await reloadButton.click();
+    await page.getByText("从本地文件重新读取当前简历？", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "确认重新读取", exact: true }).click();
     await page.getByText("已从磁盘文件重新读取当前简历", { exact: true }).waitFor();
     const readStoredName = () => page.evaluate(() => {
       const raw = localStorage.getItem("magic-resume-doc:file-sync-browser-test");
@@ -101,14 +103,16 @@ test("Agent edits can be reloaded in the workbench and from the dashboard", asyn
 
     await page.locator('input[value="Agent 工作台修改"]').first().fill("网页未保存修改");
     await reloadButton.click();
-    await page.getByText("以磁盘文件覆盖当前修改？", { exact: true }).waitFor();
-    await page.getByRole("button", { name: "以文件为准重新读取", exact: true }).click();
+    await page.getByText("以本地文件覆盖未保存的修改？", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "确认重新读取", exact: true }).click();
     await page.waitForFunction(() => {
       const raw = localStorage.getItem("magic-resume-doc:file-sync-browser-test");
       return !!raw && JSON.parse(raw).basic.name === "Agent 工作台修改";
     });
 
     await reloadButton.click();
+    await page.getByText("从本地文件重新读取当前简历？", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "确认重新读取", exact: true }).click();
     await page.getByText("文件内容没有变化", { exact: true }).waitFor();
 
     await page.evaluate(() => {
@@ -121,6 +125,8 @@ test("Agent edits can be reloaded in the workbench and from the dashboard", asyn
 
     await page.goto(`${origin}/app/dashboard/resumes`);
     await page.getByRole("button", { name: "重新读取目录", exact: true }).click();
+    await page.getByText("重新读取整个本地备份目录？", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "确认重新读取", exact: true }).click();
     await page.getByText(/读取完成：新增 0，更新 1，跳过 0，失败 0/).waitFor();
   } finally {
     await context.close();

@@ -192,9 +192,11 @@
       "importError": "配置导入失败，请检查文件格式",
       "reload": {
         "action": "重新读取目录",
-        "confirmTitle": "重新读取整个备份目录？",
-        "confirmDescription": "网页中有尚未保存到文件的修改。继续后将以磁盘 JSON 为准覆盖对应简历，未保存的修改会丢失。",
-        "confirm": "以文件为准重新读取",
+        "confirmTitle": "重新读取整个本地备份目录？",
+        "confirmDescription": "将扫描备份目录中的所有 JSON 文件，新增本地文件并以磁盘内容覆盖同 ID 简历，对应简历的撤销记录会被清空。",
+        "unsavedConfirmTitle": "重新读取备份目录并丢弃未保存修改？",
+        "unsavedConfirmDescription": "网页中仍有尚未保存到文件的修改。继续将以磁盘 JSON 为准批量覆盖对应简历，未保存的修改会丢失，且撤销记录会被清空。",
+        "confirm": "确认重新读取",
         "result": "读取完成：新增 {added}，更新 {updated}，跳过 {skipped}，失败 {failed}"
       },
       "importDialog": {
@@ -1274,9 +1276,11 @@
       "not-found": "找不到当前简历对应的 JSON 文件",
       "invalid": "文件格式无效，或文件 ID 与当前简历不一致",
       "error": "读取文件失败，请检查目录权限",
-      "confirmTitle": "以磁盘文件覆盖当前修改？",
-      "confirmDescription": "当前网页有尚未保存到文件的修改。继续后将以磁盘 JSON 为准，未保存的修改会丢失。",
-      "confirm": "以文件为准重新读取"
+      "confirmTitle": "从本地文件重新读取当前简历？",
+      "confirmDescription": "将以备份目录中的本地 JSON 文件覆盖当前简历内容，并清空本次编辑的撤销记录。确认继续吗？",
+      "unsavedConfirmTitle": "以本地文件覆盖未保存的修改？",
+      "unsavedConfirmDescription": "当前网页仍有尚未同步到本地文件的修改。继续将以磁盘 JSON 为准覆盖当前简历，未保存的修改会丢失，且撤销记录会被清空。",
+      "confirm": "确认重新读取"
     },
     "backup": {
       "configured": "已备份",

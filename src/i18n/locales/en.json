@@ -192,8 +192,10 @@
       "reload": {
         "action": "Reload Directory",
         "confirmTitle": "Reload the entire backup directory?",
-        "confirmDescription": "Some browser changes have not been saved to disk. Continuing will replace the corresponding resumes with their JSON files and discard those unsaved changes.",
-        "confirm": "Reload from Files",
+        "confirmDescription": "This will scan all JSON files in the backup directory, add new resumes, overwrite matching resumes with disk files, and clear their undo history.",
+        "unsavedConfirmTitle": "Reload backup directory and discard unsaved edits?",
+        "unsavedConfirmDescription": "Some browser edits have not been written to disk yet. Continuing will overwrite matching resumes with their local JSON files, discard those unsaved edits, and clear undo history.",
+        "confirm": "Reload Directory",
         "result": "Reload complete: {added} added, {updated} updated, {skipped} skipped, {failed} failed"
       },
       "importDialog": {
@@ -734,8 +736,10 @@
       "not-found": "The JSON file for the current resume was not found",
       "invalid": "The file is invalid or its ID does not match the current resume",
       "error": "Failed to read the file. Check directory permissions.",
-      "confirmTitle": "Replace current changes with the disk file?",
-      "confirmDescription": "Some browser changes have not been saved to disk. Continuing will use the JSON file and discard those unsaved changes.",
+      "confirmTitle": "Reload current resume from disk?",
+      "confirmDescription": "This will replace the current resume with its local JSON file in the backup directory and clear your undo history. Continue?",
+      "unsavedConfirmTitle": "Replace unsaved changes with disk file?",
+      "unsavedConfirmDescription": "Some edits in this tab have not been written to disk yet. Continuing will overwrite the current resume with the local JSON file, discard those unsaved changes, and clear undo history.",
       "confirm": "Reload from File"
     },
     "backup": {

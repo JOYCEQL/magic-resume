@@ -29,16 +29,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { getFileHandle, getConfig } from "@/utils/fileSystem";
 import { checkResumeFileChanged, primeResumeFileVersion, reloadResumeFromFile } from "@/utils/resumeFileSync";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import ConfirmDialog from "../shared/ConfirmDialog";
 
 const LazyGrammarCheckDrawer = React.lazy(() =>
   import("./grammar/GrammarCheckDrawer").then((mod) => ({
@@ -95,7 +86,7 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
   const [backupConfigured, setBackupConfigured] = useState<boolean | null>(null);
   const [backupPath, setBackupPath] = useState<string>("");
   const [isReloading, setIsReloading] = useState(false);
-  const [showReloadConfirm, setShowReloadConfirm] = useState(false);
+  const [reloadConfirmMode, setReloadConfirmMode] = useState<"default" | "unsaved" | null>(null);
 
   const performReload = useCallback(async () => {
     const currentResume = useResumeStore.getState().activeResume;
@@ -121,11 +112,17 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
     }
   }, [t, updateResumeFromFile]);
 
-  const requestReload = useCallback(() => {
+  const requestReloadFromToolbar = useCallback(() => {
+    const currentResume = useResumeStore.getState().activeResume;
+    if (!currentResume || isReloading) return;
+    setReloadConfirmMode(hasPendingResumeSync(currentResume.id) ? "unsaved" : "default");
+  }, [isReloading]);
+
+  const requestReloadFromToast = useCallback(() => {
     const currentResume = useResumeStore.getState().activeResume;
     if (!currentResume || isReloading) return;
     if (hasPendingResumeSync(currentResume.id)) {
-      setShowReloadConfirm(true);
+      setReloadConfirmMode("unsaved");
       return;
     }
     void performReload();
@@ -152,7 +149,7 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
           id: `resume-file-changed-${currentResume.id}`,
           action: {
             label: t("previewDock.reload.action"),
-            onClick: requestReload,
+            onClick: requestReloadFromToast,
           },
         });
       }
@@ -167,7 +164,7 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
       window.removeEventListener("focus", checkForExternalChange);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [backupConfigured, resumeId, resumeTitle, requestReload, t]);
+  }, [backupConfigured, resumeId, resumeTitle, requestReloadFromToast, t]);
 
   useEffect(() => {
     const checkBackup = async () => {
@@ -322,7 +319,7 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
                     variant="ghost"
                     size="icon"
                     className="h-8 w-8"
-                    onClick={requestReload}
+                    onClick={requestReloadFromToolbar}
                     disabled={!resumeId || isReloading}
                     aria-label={t("previewDock.reload.action")}
                   >
@@ -392,22 +389,29 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
         </div>
       </div>
     </motion.header>
-    <AlertDialog open={showReloadConfirm} onOpenChange={setShowReloadConfirm}>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{t("previewDock.reload.confirmTitle")}</AlertDialogTitle>
-          <AlertDialogDescription>
-            {t("previewDock.reload.confirmDescription")}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
-          <AlertDialogAction onClick={() => void performReload()}>
-            {t("previewDock.reload.confirm")}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <ConfirmDialog
+      open={reloadConfirmMode !== null}
+      onOpenChange={(open) => {
+        if (!open) setReloadConfirmMode(null);
+      }}
+      title={t(
+        reloadConfirmMode === "unsaved"
+          ? "previewDock.reload.unsavedConfirmTitle"
+          : "previewDock.reload.confirmTitle"
+      )}
+      description={t(
+        reloadConfirmMode === "unsaved"
+          ? "previewDock.reload.unsavedConfirmDescription"
+          : "previewDock.reload.confirmDescription"
+      )}
+      cancelLabel={t("common.cancel")}
+      confirmLabel={t("previewDock.reload.confirm")}
+      destructive={reloadConfirmMode === "unsaved"}
+      onConfirm={() => {
+        setReloadConfirmMode(null);
+        void performReload();
+      }}
+    />
     </>
   );
 }

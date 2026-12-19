@@ -19,6 +19,8 @@ BUILT_IN_SECTIONS = {
     "basic", "skills", "experience", "projects", "education",
     "selfEvaluation", "publications", "certificates",
 }
+DATE_FORMATS = {"YYYY/MM", "YYYY.MM", "YYYY-MM", "MM/YYYY", "short-month"}
+PUBLICATION_LAYOUTS = {"stacked", "compact"}
 RICH_TEXT_FIELDS = ("details", "description")
 
 
@@ -102,11 +104,13 @@ def validate_resume(data):
     require_fields(data, {
         "id": "string", "title": "string", "basic": "object",
         "education": "array", "experience": "array", "projects": "array",
-        "certificates": "array", "publications": "array",
+        "certificates": "array",
         "skillContent": "string", "selfEvaluationContent": "string",
         "activeSection": "string", "menuSections": "array",
         "customData": "object", "globalSettings": "object",
     }, "$", errors)
+    if "publications" in data and not isinstance(data["publications"], list):
+        errors.append("$.publications: expected array")
     if not data.get("id"):
         errors.append("$.id: must not be empty")
     check_iso(data.get("createdAt"), "$.createdAt", errors)
@@ -167,13 +171,17 @@ def validate_resume(data):
             path = f"$.{collection}[{index}]"
             require_fields(item, fields, path, errors)
             if isinstance(item, dict):
-                if collection != "certificates" and collection != "publications" and not isinstance(item.get("visible"), bool):
-                    errors.append(f"{path}.visible: expected boolean")
+                if collection != "certificates" and not isinstance(item.get("visible"), bool):
+                    if collection != "publications" or "visible" in item:
+                        errors.append(f"{path}.visible: expected boolean")
                 if collection == "publications" and (not is_string(item.get("status")) or item.get("status") not in {"", "published", "accepted", "preprint", "submitted"}):
                     errors.append(f"{path}.status: invalid value")
-                for field in RICH_TEXT_FIELDS:
-                    if field in item:
-                        check_rich_text(item[field], f"{path}.{field}", errors)
+                if collection == "publications" and is_string(item.get("description")) and re.search(r"<\s*/?\s*(p|ul|ol|li|div|span|br|strong|em|script|style|iframe)\b", item["description"], re.I):
+                    errors.append(f"{path}.description: publications description is plain text, not HTML")
+                elif collection != "publications":
+                    for field in RICH_TEXT_FIELDS:
+                        if field in item:
+                            check_rich_text(item[field], f"{path}.{field}", errors)
         check_unique_ids(items, f"$.{collection}", errors)
 
     sections = data.get("menuSections")
@@ -210,6 +218,19 @@ def validate_resume(data):
 
     for field in ("skillContent", "selfEvaluationContent"):
         check_rich_text(data.get(field, ""), f"$.{field}", errors)
+
+    global_settings = data.get("globalSettings")
+    if isinstance(global_settings, dict):
+        if "dateFormat" in global_settings and global_settings["dateFormat"] is not None:
+            if not is_string(global_settings["dateFormat"]) or global_settings["dateFormat"] not in DATE_FORMATS:
+                errors.append(f"$.globalSettings.dateFormat: expected one of {sorted(DATE_FORMATS)}")
+        if "publicationLayout" in global_settings and global_settings["publicationLayout"] is not None:
+            if not is_string(global_settings["publicationLayout"]) or global_settings["publicationLayout"] not in PUBLICATION_LAYOUTS:
+                errors.append(f"$.globalSettings.publicationLayout: expected one of {sorted(PUBLICATION_LAYOUTS)}")
+        if "publicationGroupByStatus" in global_settings and global_settings["publicationGroupByStatus"] is not None:
+            if not isinstance(global_settings["publicationGroupByStatus"], bool):
+                errors.append("$.globalSettings.publicationGroupByStatus: expected boolean")
+
     return errors
 
 

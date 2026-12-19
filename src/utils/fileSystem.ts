@@ -96,7 +96,8 @@ export const getConfig = async (key: string): Promise<any> => {
 
 export const verifyPermission = async (
   handle: FileSystemHandle,
-  mode: FileSystemPermissionMode = "readwrite"
+  mode: FileSystemPermissionMode = "readwrite",
+  request = true
 ): Promise<boolean> => {
   if (!handle) {
     return false;
@@ -107,6 +108,10 @@ export const verifyPermission = async (
   // 检查当前权限
   if ((await handle.queryPermission(options)) === "granted") {
     return true;
+  }
+
+  if (!request) {
+    return false;
   }
 
   // 请求权限

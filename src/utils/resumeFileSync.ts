@@ -13,6 +13,7 @@ type DirectoryOptions = {
 };
 
 export type SyncResult = {
+  status: "synced" | "not-configured";
   added: number;
   updated: number;
   skipped: number;
@@ -52,14 +53,14 @@ class InvalidResumeFileError extends Error {}
 const isNotFoundError = (error: unknown) =>
   error instanceof DOMException && error.name === "NotFoundError";
 
-const getDefaultDirectoryHandle = async () => {
+const getDefaultDirectoryHandle = async (requestPermission = true) => {
   if (typeof window === "undefined" || typeof indexedDB === "undefined") {
     return null;
   }
 
   const handle = await getFileHandle("syncDirectory");
   if (!handle || handle.kind !== "directory") return null;
-  if (!(await verifyPermission(handle, "read"))) return null;
+  if (!(await verifyPermission(handle, "read", requestPermission))) return null;
   return handle as FileSystemDirectoryHandle;
 };
 
@@ -124,12 +125,36 @@ export const reloadResumeFromFile = async (
   }
 };
 
+export const primeResumeFileVersion = async (
+  activeResume: ResumeData,
+  options: DirectoryOptions = {}
+): Promise<void> => {
+  if (fileVersions.has(activeResume.id)) return;
+  try {
+    const getDirectoryHandle =
+      options.getDirectoryHandle ?? (() => getDefaultDirectoryHandle(false));
+    const directoryHandle = await getDirectoryHandle();
+    if (!directoryHandle) return;
+
+    const entry = await getResumeFileHandle(directoryHandle, activeResume);
+    const file = await entry.getFile();
+    if (!fileVersions.has(activeResume.id)) {
+      noteResumeFileVersion(activeResume.id, file.lastModified);
+    }
+  } catch (error) {
+    if (!isNotFoundError(error)) {
+      console.error(`Error reading baseline for "${activeResume.title}.json":`, error);
+    }
+  }
+};
+
 export const checkResumeFileChanged = async (
   activeResume: ResumeData,
   options: DirectoryOptions = {}
 ): Promise<boolean> => {
   try {
-    const getDirectoryHandle = options.getDirectoryHandle ?? getDefaultDirectoryHandle;
+    const getDirectoryHandle =
+      options.getDirectoryHandle ?? (() => getDefaultDirectoryHandle(false));
     const directoryHandle = await getDirectoryHandle();
     if (!directoryHandle) return false;
 
@@ -154,6 +179,7 @@ export const syncResumesFromDirectory = async (
   options: DirectoryOptions & { force?: boolean } = {}
 ): Promise<SyncResult> => {
   const result: SyncResult = {
+    status: "not-configured",
     added: 0,
     updated: 0,
     skipped: 0,
@@ -165,6 +191,7 @@ export const syncResumesFromDirectory = async (
     const getDirectoryHandle = options.getDirectoryHandle ?? getDefaultDirectoryHandle;
     const dirHandle = await getDirectoryHandle();
     if (!dirHandle) return result;
+    result.status = "synced";
 
     const entries = (dirHandle as any).values?.();
     if (!entries) return result;

@@ -115,6 +115,10 @@ export const ResumeWorkbench = () => {
                 force: true,
                 getCurrentResume: (id) => useResumeStore.getState().resumes[id],
             });
+            if (result.status === "not-configured") {
+                toast.error(t("previewDock.reload.not-configured"));
+                return;
+            }
             const summary = t("dashboard.resumes.reload.result", {
                 added: result.added,
                 updated: result.updated,
@@ -122,7 +126,11 @@ export const ResumeWorkbench = () => {
                 failed: result.failed,
             });
             if (result.failed > 0) {
-                toast.warning(summary);
+                toast.warning(summary, {
+                    description: result.failedFiles.length
+                        ? result.failedFiles.join(", ")
+                        : undefined,
+                });
             } else {
                 toast.success(summary);
             }

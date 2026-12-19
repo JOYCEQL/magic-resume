@@ -28,7 +28,7 @@ import {
 } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { getFileHandle, getConfig } from "@/utils/fileSystem";
-import { checkResumeFileChanged, reloadResumeFromFile } from "@/utils/resumeFileSync";
+import { checkResumeFileChanged, primeResumeFileVersion, reloadResumeFromFile } from "@/utils/resumeFileSync";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -132,6 +132,13 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
   }, [isReloading, performReload]);
 
   useEffect(() => {
+    if (!backupConfigured || !resumeId) return;
+
+    const initialResume = useResumeStore.getState().activeResume;
+    if (initialResume && initialResume.id === resumeId) {
+      void primeResumeFileVersion(initialResume);
+    }
+
     const checkForExternalChange = async () => {
       const currentResume = useResumeStore.getState().activeResume;
       if (
@@ -160,7 +167,7 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
       window.removeEventListener("focus", checkForExternalChange);
       document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, [resumeId, resumeTitle, requestReload]);
+  }, [backupConfigured, resumeId, resumeTitle, requestReload, t]);
 
   useEffect(() => {
     const checkBackup = async () => {
@@ -307,23 +314,25 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
         </div>
 
         <div className="flex items-center space-x-3">
-          <TooltipProvider delayDuration={100}>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8"
-                  onClick={requestReload}
-                  disabled={!resumeId || isReloading}
-                  aria-label={t("previewDock.reload.action")}
-                >
-                  <RefreshCw className={`h-4 w-4 ${isReloading ? "animate-spin" : ""}`} />
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent side="bottom">{t("previewDock.reload.tooltip")}</TooltipContent>
-            </Tooltip>
-          </TooltipProvider>
+          {backupConfigured && (
+            <TooltipProvider delayDuration={100}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8"
+                    onClick={requestReload}
+                    disabled={!resumeId || isReloading}
+                    aria-label={t("previewDock.reload.action")}
+                  >
+                    <RefreshCw className={`h-4 w-4 ${isReloading ? "animate-spin" : ""}`} />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">{t("previewDock.reload.tooltip")}</TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          )}
           <div className="hidden md:flex items-center gap-1">
             <TooltipProvider delayDuration={100}>
               <Tooltip>

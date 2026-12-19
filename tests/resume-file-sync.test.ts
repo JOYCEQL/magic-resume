@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import type { ResumeData } from "../src/types/resume";
 import { initialResumeState } from "../src/config/initialResumeData";
 import {
+  checkResumeFileChanged,
+  primeResumeFileVersion,
   reloadResumeFromFile,
   syncResumesFromDirectory,
 } from "../src/utils/resumeFileSync";
@@ -163,9 +165,48 @@ test("directory sync does not silently apply a duplicate resume ID", async () =>
     );
 
     assert.deepEqual(updates, ["same-id"]);
+    assert.equal(result.status, "synced");
     assert.equal(result.added, 1);
     assert.equal(result.failed, 1);
     assert.deepEqual(result.failedFiles, ["second.json"]);
+  } finally {
+    restore();
+  }
+});
+
+test("priming baseline allows detecting the very first external edit", async () => {
+  const restore = await noEnvironment();
+  try {
+    const active = resume("prime-resume");
+    let modified = 1000;
+    const getDirectoryHandle = async () =>
+      directoryHandle({
+        "prime-resume.json": fileHandle(active, modified),
+      }) as any;
+
+    await primeResumeFileVersion(active, { getDirectoryHandle });
+    assert.equal(await checkResumeFileChanged(active, { getDirectoryHandle }), false);
+
+    modified = 2000;
+    assert.equal(await checkResumeFileChanged(active, { getDirectoryHandle }), true);
+  } finally {
+    restore();
+  }
+});
+
+test("directory sync reports not-configured when directory handle is unavailable", async () => {
+  const restore = await noEnvironment();
+  try {
+    const result = await syncResumesFromDirectory(() => true, {
+      force: true,
+      getDirectoryHandle: async () => null,
+    });
+
+    assert.equal(result.status, "not-configured");
+    assert.equal(result.added, 0);
+    assert.equal(result.updated, 0);
+    assert.equal(result.skipped, 0);
+    assert.equal(result.failed, 0);
   } finally {
     restore();
   }

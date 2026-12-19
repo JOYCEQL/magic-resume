@@ -80,13 +80,15 @@ activeSection, draggingProjectId, menuSections, globalSettings
 
 `status` 只能是 `""`、`published`、`accepted`、`preprint`、`submitted`。`highlightedAuthor` 是要高亮的作者姓名，不是 boolean。
 
+注意：`publications[].description` 是**纯文本**（支持换行，在学术引用模式下短文本会自动行内展示，如 `[SCI 一区, IF: 26.8]` 或 `(Under review at *Cancer Cell*)`），**不要**写 HTML 标签。
+
 ### `certificates[]`
 
 `id`, `url`, `width`。`url` 是图片地址或 Data URI；`width` 是数字。这是图片型「证书作品」模块。
 
 ### 富文本字段
 
-`skillContent`、`selfEvaluationContent` 以及上述 `details` / `description` 使用字符串：
+`skillContent`、`selfEvaluationContent` 以及 `education[].description`、`experience[].details`、`projects[].description`、`customData[sectionId][].description` 使用 HTML 字符串：
 
 ```html
 <ul><li><p>第一条成就，包含具体结果。</p></li><li><p>第二条成就。</p></li></ul>
@@ -112,7 +114,8 @@ activeSection, draggingProjectId, menuSections, globalSettings
 
 - `themeColor`：颜色字符串，例如 `#000000`。
 - `fontFamily`：字体 CSS 字符串，可选。
-- `useIconMode`, `centerSubtitle`, `flexibleHeaderLayout`, `autoOnePage`：boolean。
+- `useIconMode`, `centerSubtitle`, `flexibleHeaderLayout`, `autoOnePage`, `publicationGroupByStatus`：boolean。
 - `dateFormat`：`YYYY/MM`、`YYYY.MM`、`YYYY-MM`、`MM/YYYY`、`short-month`。
+- `publicationLayout`：`stacked`（分行样式）或 `compact`（学术引用紧凑排版）。
 
 图片仅使用用户提供的 HTTP(S) URL、可访问的应用资源路径或 Data URI。不要虚构图片，不要使用 `file://`、Windows 路径或容器内路径。未知字段应原样保留；不要为了“整理”而删除兼容性字段。

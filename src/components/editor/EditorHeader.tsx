@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "@/i18n/compat/client";
 import {
   AlertCircle,
@@ -7,12 +7,18 @@ import {
   Edit2,
   Undo2,
   Redo2,
+  RefreshCw,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { toast } from "sonner";
 import { useRouter } from "@/lib/navigation";
 import { Input } from "@/components/ui/input";
 import PdfExport from "../shared/PdfExport";
-import { useResumeStore } from "@/store/useResumeStore";
+import {
+  cancelPendingResumeSync,
+  hasPendingResumeSync,
+  useResumeStore,
+} from "@/store/useResumeStore";
 import { useGrammarStore } from "@/store/useGrammarStore";
 import {
   Tooltip,
@@ -22,6 +28,17 @@ import {
 } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { getFileHandle, getConfig } from "@/utils/fileSystem";
+import { checkResumeFileChanged, reloadResumeFromFile } from "@/utils/resumeFileSync";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 const LazyGrammarCheckDrawer = React.lazy(() =>
   import("./grammar/GrammarCheckDrawer").then((mod) => ({
@@ -52,6 +69,9 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
     )
   );
   const errorCount = useGrammarStore((state) => state.errors.length);
+  const updateResumeFromFile = useResumeStore(
+    (state) => state.updateResumeFromFile
+  );
   const [grammarDrawerMounted, setGrammarDrawerMounted] = useState(false);
   const router = useRouter();
   const t = useTranslations();
@@ -74,6 +94,73 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
 
   const [backupConfigured, setBackupConfigured] = useState<boolean | null>(null);
   const [backupPath, setBackupPath] = useState<string>("");
+  const [isReloading, setIsReloading] = useState(false);
+  const [showReloadConfirm, setShowReloadConfirm] = useState(false);
+
+  const performReload = useCallback(async () => {
+    const currentResume = useResumeStore.getState().activeResume;
+    if (!currentResume) return;
+
+    setIsReloading(true);
+    cancelPendingResumeSync(currentResume.id);
+    try {
+      const result = await reloadResumeFromFile(
+        currentResume,
+        updateResumeFromFile,
+        { getCurrentResume: (id) => useResumeStore.getState().resumes[id] }
+      );
+      if (result.status === "updated") {
+        toast.success(t("previewDock.reload.success"));
+      } else if (result.status === "unchanged") {
+        toast.info(t("previewDock.reload.unchanged"));
+      } else {
+        toast.error(t(`previewDock.reload.${result.status}`));
+      }
+    } finally {
+      setIsReloading(false);
+    }
+  }, [t, updateResumeFromFile]);
+
+  const requestReload = useCallback(() => {
+    const currentResume = useResumeStore.getState().activeResume;
+    if (!currentResume || isReloading) return;
+    if (hasPendingResumeSync(currentResume.id)) {
+      setShowReloadConfirm(true);
+      return;
+    }
+    void performReload();
+  }, [isReloading, performReload]);
+
+  useEffect(() => {
+    const checkForExternalChange = async () => {
+      const currentResume = useResumeStore.getState().activeResume;
+      if (
+        !currentResume ||
+        document.visibilityState !== "visible" ||
+        hasPendingResumeSync(currentResume.id)
+      ) return;
+
+      if (await checkResumeFileChanged(currentResume)) {
+        toast(t("previewDock.reload.changed"), {
+          id: `resume-file-changed-${currentResume.id}`,
+          action: {
+            label: t("previewDock.reload.action"),
+            onClick: requestReload,
+          },
+        });
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") void checkForExternalChange();
+    };
+    window.addEventListener("focus", checkForExternalChange);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      window.removeEventListener("focus", checkForExternalChange);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [resumeId, resumeTitle, requestReload]);
 
   useEffect(() => {
     const checkBackup = async () => {
@@ -128,6 +215,7 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
   }, [undo, redo]);
 
   return (
+    <>
     <motion.header
       className="sticky top-0 z-10 h-16 shrink-0 border-b bg-background"
       initial={{ y: -100 }}
@@ -219,6 +307,23 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
         </div>
 
         <div className="flex items-center space-x-3">
+          <TooltipProvider delayDuration={100}>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-8 w-8"
+                  onClick={requestReload}
+                  disabled={!resumeId || isReloading}
+                  aria-label={t("previewDock.reload.action")}
+                >
+                  <RefreshCw className={`h-4 w-4 ${isReloading ? "animate-spin" : ""}`} />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">{t("previewDock.reload.tooltip")}</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
           <div className="hidden md:flex items-center gap-1">
             <TooltipProvider delayDuration={100}>
               <Tooltip>
@@ -278,5 +383,22 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
         </div>
       </div>
     </motion.header>
+    <AlertDialog open={showReloadConfirm} onOpenChange={setShowReloadConfirm}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{t("previewDock.reload.confirmTitle")}</AlertDialogTitle>
+          <AlertDialogDescription>
+            {t("previewDock.reload.confirmDescription")}
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>{t("common.cancel")}</AlertDialogCancel>
+          <AlertDialogAction onClick={() => void performReload()}>
+            {t("previewDock.reload.confirm")}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+    </>
   );
 }

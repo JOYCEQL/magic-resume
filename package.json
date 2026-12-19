@@ -1,6 +1,6 @@
 {
   "name": "magic-resume",
-  "version": "2.0.12",
+  "version": "2.0.14",
   "private": true,
   "type": "module",
   "packageManager": "pnpm@10.3.0",
@@ -9,6 +9,8 @@
     "test:ai": "tsx --test tests/*.test.ts",
     "test:ai-models": "tsx --test tests/ai-models.browser.ts",
     "test:resume-import": "tsx --test tests/resume-import.test.ts",
+    "test:resume-file-sync": "tsx --test tests/resume-file-sync.test.ts",
+    "test:resume-file-sync-ui": "tsx --test tests/resume-file-sync.browser.mjs",
     "test:markdown-import": "tsx --test tests/markdown-import.test.ts",
     "test:markdown-import-ui": "node --test tests/markdown-import.browser.mjs",
     "test:preview": "node --test tests/preview.browser.mjs",

@@ -189,6 +189,15 @@
       "untitled": "Untitled Resume",
       "importSuccess": "Configuration imported successfully",
       "importError": "Import failed, please check the file format",
+      "reload": {
+        "action": "Reload Directory",
+        "confirmTitle": "Reload the entire backup directory?",
+        "confirmDescription": "This will scan all JSON files in the backup directory, add new resumes, overwrite matching resumes with disk files, and clear their undo history.",
+        "unsavedConfirmTitle": "Reload backup directory and discard unsaved edits?",
+        "unsavedConfirmDescription": "Some browser edits have not been written to disk yet. Continuing will overwrite matching resumes with their local JSON files, discard those unsaved edits, and clear undo history.",
+        "confirm": "Reload Directory",
+        "result": "Reload complete: {added} added, {updated} updated, {skipped} skipped, {failed} failed"
+      },
       "importDialog": {
         "description": "Choose an import method. Review AI-extracted content before creating a resume.",
         "markdownTitle": "Import Markdown",
@@ -645,10 +654,11 @@
     "modal": {
       "title": "Export Resume",
       "subtitle": "Select the format you want to export your resume",
-      "pdfDesc": "High-precision rendering with 100% format accuracy. Recommended for job applications.",
+      "recommended": "Recommended",
+      "pdfDesc": "High-precision rendering with 100% format accuracy, ideal for applications. Due to limited free server resources, it may be slow or fail at peak times—try off-peak or use Browser Print.",
       "longPagePdfDesc": "Renders the entire resume as an image in a custom-height, single-page PDF. Best for online preview and sharing; not recommended for printing, text selection, or ATS parsing.",
       "longPageImageDesc": "Exports the entire resume as a single tall PNG. Best for mobile preview, portfolios, and image uploads; not recommended for formal applications or printing.",
-      "printDesc": "Save via system print dialog. Use as a fallback or for custom margins.",
+      "printDesc": "Use when the primary PDF export is unavailable; save as PDF via your browser's print dialog.",
       "jsonDesc": "Export your resume data as JSON to backup or transfer between devices.",
       "markdownDesc": "Convert to plain Markdown text for easy sharing with AI models.",
       "privacyNotice": "Magic Resume promise never to collect, upload, or store any of your resume data. Your privacy is fully protected."
@@ -717,6 +727,22 @@
       "enabled": "One page mode enabled",
       "disabled": "One page mode disabled",
       "cannotFit": "Scaled to 90%, but the content still exceeds one page. The PDF will keep multiple pages. Shorten the content or adjust font size, spacing and margins."
+    },
+    "reload": {
+      "action": "Reload",
+      "tooltip": "Reload the current resume from its local JSON file",
+      "changed": "The disk file has been modified",
+      "success": "Current resume reloaded from disk",
+      "unchanged": "The file content has not changed",
+      "not-configured": "No backup directory is configured, or read permission is unavailable",
+      "not-found": "The JSON file for the current resume was not found",
+      "invalid": "The file is invalid or its ID does not match the current resume",
+      "error": "Failed to read the file. Check directory permissions.",
+      "confirmTitle": "Reload current resume from disk?",
+      "confirmDescription": "This will replace the current resume with its local JSON file in the backup directory and clear your undo history. Continue?",
+      "unsavedConfirmTitle": "Replace unsaved changes with disk file?",
+      "unsavedConfirmDescription": "Some edits in this tab have not been written to disk yet. Continuing will overwrite the current resume with the local JSON file, discard those unsaved changes, and clear undo history.",
+      "confirm": "Reload from File"
     },
     "backup": {
       "configured": "Backed up",
@@ -982,14 +1008,25 @@
       "expand": "Expand paper",
       "collapse": "Collapse paper",
       "reorder": "Drag to reorder",
-      "moveUp": "Move up",
-      "moveDown": "Move down",
       "authorsHint": "List authors in order, separated by semicolons, commas or newlines. Add * after equal contributors.",
       "selectSelf": "Select self",
       "selectSelfHint": "Click your name below to bold it on your resume",
       "clearHighlight": "Clear highlight",
       "selfBadge": "You",
       "invalidLink": "Enter a valid web address or DOI, such as https://arxiv.org/abs/… or 10.1234/…",
+      "layout": {
+        "title": "Layout style",
+        "stacked": {
+          "label": "Stacked",
+          "hint": "Multi-line blocks for CS & engineering"
+        },
+        "compact": {
+          "label": "Citation",
+          "hint": "Numbered compact format for academic CVs"
+        },
+        "groupByStatus": "Group by status",
+        "groupByStatusHint": "Separate published work from preprints / under review"
+      },
       "labels": {
         "title": "Paper title",
         "authors": "Authors",
@@ -1004,9 +1041,9 @@
         "title": "e.g. Multimodal Representation Learning in Low-Resource Settings",
         "authors": "e.g. Alex Lin*; Jamie Wang*; Ming Chen",
         "highlightedAuthor": "e.g. Alex Lin",
-        "venue": "e.g. NeurIPS 2025 / IEEE TPAMI",
+        "venue": "e.g. NeurIPS 2025 / J Hepatol. 2026;84(3):512-526",
         "link": "https://… or 10.xxxx/…",
-        "description": "e.g. * Equal contribution. Designed the model and led experimental evaluation."
+        "description": "e.g. [IF: 26.8] or (Under review at Cancer Cell) — short notes appear inline in Citation layout"
       },
       "statuses": {
         "none": "Not shown",

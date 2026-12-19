@@ -190,6 +190,15 @@
       "untitled": "未命名简历",
       "importSuccess": "配置导入成功",
       "importError": "配置导入失败，请检查文件格式",
+      "reload": {
+        "action": "重新读取目录",
+        "confirmTitle": "重新读取整个本地备份目录？",
+        "confirmDescription": "将扫描备份目录中的所有 JSON 文件，新增本地文件并以磁盘内容覆盖同 ID 简历，对应简历的撤销记录会被清空。",
+        "unsavedConfirmTitle": "重新读取备份目录并丢弃未保存修改？",
+        "unsavedConfirmDescription": "网页中仍有尚未保存到文件的修改。继续将以磁盘 JSON 为准批量覆盖对应简历，未保存的修改会丢失，且撤销记录会被清空。",
+        "confirm": "确认重新读取",
+        "result": "读取完成：新增 {added}，更新 {updated}，跳过 {skipped}，失败 {failed}"
+      },
       "importDialog": {
         "description": "选择导入方式，AI 识别结果会在创建简历前供你确认。",
         "markdownTitle": "导入 Markdown",
@@ -646,10 +655,11 @@
     "modal": {
       "title": "导出简历",
       "subtitle": "选择您希望导出简历的格式",
-      "pdfDesc": "通过高精度渲染生成，100% 还原格式，简历投递首选。",
+      "recommended": "推荐",
+      "pdfDesc": "高精度渲染，100% 还原格式，投递首选。因免费服务资源有限，高峰期可能较慢或导出失败，可错峰或使用右侧 PDF(备份)。",
       "longPagePdfDesc": "将整份简历渲染为图片，生成自定义高度的单页 PDF。适合在线预览和分享，不适合打印、复制文字或 ATS 解析。",
       "longPageImageDesc": "将整份简历导出为单张 PNG 长图。适合移动端预览、作品集展示和图片上传，不建议用于正式投递或打印。",
-      "printDesc": "调用系统打印工具另存为 PDF，当主渲染拥堵或需手动干预边距时的备用方案。",
+      "printDesc": "当第一个 PDF 导出不可用时使用，通过浏览器打印功能另存为 PDF。",
       "jsonDesc": "保存您的配置档案副本。日后更换设备或清理缓存后，可使用此文件一键无损导入恢复进度。",
       "markdownDesc": "转换为极简的文本标记语言文件，方便快速粘贴给各种 AI 模型或是其他文本编辑器。",
       "privacyNotice": "魔方简历承诺绝不收集、上传或存储您的任何简历数据，您的隐私完全受到保护。"
@@ -936,14 +946,25 @@
       "expand": "展开论文",
       "collapse": "收起论文",
       "reorder": "拖动排序",
-      "moveUp": "上移",
-      "moveDown": "下移",
       "authorsHint": "按署名顺序填写，用分号、逗号或换行分隔；共同一作可在姓名后加 *。",
       "selectSelf": "选择本人",
       "selectSelfHint": "点击下方名字在简历中加粗",
       "clearHighlight": "清除加粗",
       "selfBadge": "本人",
       "invalidLink": "请输入有效的网址或 DOI，例如 https://arxiv.org/abs/… 或 10.1234/…",
+      "layout": {
+        "title": "排版样式",
+        "stacked": {
+          "label": "分行样式",
+          "hint": "清晰分层，适合计算机等方向"
+        },
+        "compact": {
+          "label": "学术引用",
+          "hint": "编号紧凑，适合生医化材等理工科"
+        },
+        "groupByStatus": "按发表状态分组",
+        "groupByStatusHint": "自动区分已发表与在投 / 预印本"
+      },
       "labels": {
         "title": "论文标题",
         "authors": "作者",
@@ -958,9 +979,9 @@
         "title": "例如：面向低资源场景的多模态表示学习",
         "authors": "例如：林知远*; 王晓*; 陈明",
         "highlightedAuthor": "例如：林知远",
-        "venue": "例如：NeurIPS 2025 / IEEE TPAMI",
+        "venue": "例如：NeurIPS 2025 / J Hepatol. 2026;84(3):512-526",
         "link": "https://… 或 10.xxxx/…",
-        "description": "例如：* 共同第一作者。负责模型设计与实验验证。"
+        "description": "例如：[SCI 一区, IF: 26.8] 或 共同第一作者（短说明将在学术引用模式中行内展示）"
       },
       "statuses": {
         "none": "不显示",
@@ -1246,6 +1267,22 @@
       "enabled": "已开启一页纸模式",
       "disabled": "已关闭一页纸模式",
       "cannotFit": "已缩小至 90%，内容仍超出一页，PDF 将保留多页。可精简内容，或调整字号、间距和页边距。"
+    },
+    "reload": {
+      "action": "重新读取",
+      "tooltip": "从本地 JSON 重新读取当前简历",
+      "changed": "检测到磁盘文件已被修改",
+      "success": "已从磁盘文件重新读取当前简历",
+      "unchanged": "文件内容没有变化",
+      "not-configured": "尚未配置本地备份目录，或当前没有读取权限",
+      "not-found": "找不到当前简历对应的 JSON 文件",
+      "invalid": "文件格式无效，或文件 ID 与当前简历不一致",
+      "error": "读取文件失败，请检查目录权限",
+      "confirmTitle": "从本地文件重新读取当前简历？",
+      "confirmDescription": "将以备份目录中的本地 JSON 文件覆盖当前简历内容，并清空本次编辑的撤销记录。确认继续吗？",
+      "unsavedConfirmTitle": "以本地文件覆盖未保存的修改？",
+      "unsavedConfirmDescription": "当前网页仍有尚未同步到本地文件的修改。继续将以磁盘 JSON 为准覆盖当前简历，未保存的修改会丢失，且撤销记录会被清空。",
+      "confirm": "确认重新读取"
     },
     "backup": {
       "configured": "已备份",

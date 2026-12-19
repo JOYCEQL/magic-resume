@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "@/i18n/compat/client";
 import {
   AlertCircle,
@@ -7,12 +7,18 @@ import {
   Edit2,
   Undo2,
   Redo2,
+  RefreshCw,
 } from "lucide-react";
 import { motion } from "framer-motion";
+import { toast } from "sonner";
 import { useRouter } from "@/lib/navigation";
 import { Input } from "@/components/ui/input";
 import PdfExport from "../shared/PdfExport";
-import { useResumeStore } from "@/store/useResumeStore";
+import {
+  cancelPendingResumeSync,
+  hasPendingResumeSync,
+  useResumeStore,
+} from "@/store/useResumeStore";
 import { useGrammarStore } from "@/store/useGrammarStore";
 import {
   Tooltip,
@@ -22,6 +28,8 @@ import {
 } from "@/components/ui/tooltip";
 import { Button } from "@/components/ui/button";
 import { getFileHandle, getConfig } from "@/utils/fileSystem";
+import { checkResumeFileChanged, primeResumeFileVersion, reloadResumeFromFile } from "@/utils/resumeFileSync";
+import ConfirmDialog from "../shared/ConfirmDialog";
 
 const LazyGrammarCheckDrawer = React.lazy(() =>
   import("./grammar/GrammarCheckDrawer").then((mod) => ({
@@ -52,6 +60,9 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
     )
   );
   const errorCount = useGrammarStore((state) => state.errors.length);
+  const updateResumeFromFile = useResumeStore(
+    (state) => state.updateResumeFromFile
+  );
   const [grammarDrawerMounted, setGrammarDrawerMounted] = useState(false);
   const router = useRouter();
   const t = useTranslations();
@@ -74,6 +85,86 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
 
   const [backupConfigured, setBackupConfigured] = useState<boolean | null>(null);
   const [backupPath, setBackupPath] = useState<string>("");
+  const [isReloading, setIsReloading] = useState(false);
+  const [reloadConfirmMode, setReloadConfirmMode] = useState<"default" | "unsaved" | null>(null);
+
+  const performReload = useCallback(async () => {
+    const currentResume = useResumeStore.getState().activeResume;
+    if (!currentResume) return;
+
+    setIsReloading(true);
+    cancelPendingResumeSync(currentResume.id);
+    try {
+      const result = await reloadResumeFromFile(
+        currentResume,
+        updateResumeFromFile,
+        { getCurrentResume: (id) => useResumeStore.getState().resumes[id] }
+      );
+      if (result.status === "updated") {
+        toast.success(t("previewDock.reload.success"));
+      } else if (result.status === "unchanged") {
+        toast.info(t("previewDock.reload.unchanged"));
+      } else {
+        toast.error(t(`previewDock.reload.${result.status}`));
+      }
+    } finally {
+      setIsReloading(false);
+    }
+  }, [t, updateResumeFromFile]);
+
+  const requestReloadFromToolbar = useCallback(() => {
+    const currentResume = useResumeStore.getState().activeResume;
+    if (!currentResume || isReloading) return;
+    setReloadConfirmMode(hasPendingResumeSync(currentResume.id) ? "unsaved" : "default");
+  }, [isReloading]);
+
+  const requestReloadFromToast = useCallback(() => {
+    const currentResume = useResumeStore.getState().activeResume;
+    if (!currentResume || isReloading) return;
+    if (hasPendingResumeSync(currentResume.id)) {
+      setReloadConfirmMode("unsaved");
+      return;
+    }
+    void performReload();
+  }, [isReloading, performReload]);
+
+  useEffect(() => {
+    if (!backupConfigured || !resumeId) return;
+
+    const initialResume = useResumeStore.getState().activeResume;
+    if (initialResume && initialResume.id === resumeId) {
+      void primeResumeFileVersion(initialResume);
+    }
+
+    const checkForExternalChange = async () => {
+      const currentResume = useResumeStore.getState().activeResume;
+      if (
+        !currentResume ||
+        document.visibilityState !== "visible" ||
+        hasPendingResumeSync(currentResume.id)
+      ) return;
+
+      if (await checkResumeFileChanged(currentResume)) {
+        toast(t("previewDock.reload.changed"), {
+          id: `resume-file-changed-${currentResume.id}`,
+          action: {
+            label: t("previewDock.reload.action"),
+            onClick: requestReloadFromToast,
+          },
+        });
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") void checkForExternalChange();
+    };
+    window.addEventListener("focus", checkForExternalChange);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+    return () => {
+      window.removeEventListener("focus", checkForExternalChange);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [backupConfigured, resumeId, resumeTitle, requestReloadFromToast, t]);
 
   useEffect(() => {
     const checkBackup = async () => {
@@ -128,6 +219,7 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
   }, [undo, redo]);
 
   return (
+    <>
     <motion.header
       className="sticky top-0 z-10 h-16 shrink-0 border-b bg-background"
       initial={{ y: -100 }}
@@ -219,6 +311,25 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
         </div>
 
         <div className="flex items-center space-x-3">
+          {backupConfigured && (
+            <TooltipProvider delayDuration={100}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8"
+                    onClick={requestReloadFromToolbar}
+                    disabled={!resumeId || isReloading}
+                    aria-label={t("previewDock.reload.action")}
+                  >
+                    <RefreshCw className={`h-4 w-4 ${isReloading ? "animate-spin" : ""}`} />
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent side="bottom">{t("previewDock.reload.tooltip")}</TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          )}
           <div className="hidden md:flex items-center gap-1">
             <TooltipProvider delayDuration={100}>
               <Tooltip>
@@ -278,5 +389,29 @@ export function EditorHeader({ isMobile }: EditorHeaderProps) {
         </div>
       </div>
     </motion.header>
+    <ConfirmDialog
+      open={reloadConfirmMode !== null}
+      onOpenChange={(open) => {
+        if (!open) setReloadConfirmMode(null);
+      }}
+      title={t(
+        reloadConfirmMode === "unsaved"
+          ? "previewDock.reload.unsavedConfirmTitle"
+          : "previewDock.reload.confirmTitle"
+      )}
+      description={t(
+        reloadConfirmMode === "unsaved"
+          ? "previewDock.reload.unsavedConfirmDescription"
+          : "previewDock.reload.confirmDescription"
+      )}
+      cancelLabel={t("common.cancel")}
+      confirmLabel={t("previewDock.reload.confirm")}
+      destructive={reloadConfirmMode === "unsaved"}
+      onConfirm={() => {
+        setReloadConfirmMode(null);
+        void performReload();
+      }}
+    />
+    </>
   );
 }

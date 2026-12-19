@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useTranslations, useLocale } from "@/i18n/compat/client";
-import { Download, Loader2, ChevronDown, ShieldCheck } from "lucide-react";
+import { Download, Loader2, ChevronDown, ShieldCheck, Sparkles } from "lucide-react";
 import { useResumeStore } from "@/store/useResumeStore";
 import { Button } from "@/components/ui/button";
 import {
@@ -39,6 +39,9 @@ const ExportCard = ({
   isDisabled,
   bgGradientClass,
   hoverBorderClass,
+  featured,
+  featuredClass,
+  badge,
 }: {
   icon: React.ElementType | any,
   title: string,
@@ -48,6 +51,9 @@ const ExportCard = ({
   isDisabled?: boolean,
   bgGradientClass?: string,
   hoverBorderClass?: string,
+  featured?: boolean,
+  featuredClass?: string,
+  badge?: string,
 }) => {
   const disabled = isLoading || isDisabled;
 
@@ -57,23 +63,53 @@ const ExportCard = ({
         if (!disabled) onClick();
       }}
       className={cn(
-        "group relative flex flex-col justify-center overflow-hidden p-6 pl-[136px] min-h-[130px] rounded-3xl border border-border/50 bg-card text-card-foreground shadow-sm transition-all duration-500",
-        disabled ? "opacity-70 cursor-not-allowed" : cn("cursor-pointer hover:shadow-2xl active:scale-[0.98] hover:-translate-y-1 hover:bg-muted/10", hoverBorderClass)
+        "group relative flex flex-col justify-center overflow-hidden rounded-3xl border text-card-foreground transition-all duration-500",
+        featured
+          ? cn(
+              "p-6 pl-[140px] min-h-[144px] shadow-md",
+              featuredClass
+            )
+          : "p-6 pl-[136px] min-h-[124px] border-border/50 bg-card/85 shadow-sm",
+        disabled
+          ? "opacity-70 cursor-not-allowed"
+          : cn(
+              "cursor-pointer hover:shadow-2xl active:scale-[0.98] hover:-translate-y-1",
+              featured ? "hover:bg-card" : "hover:bg-muted/10",
+              hoverBorderClass
+            )
       )}
     >
+      {/* 推荐角标 */}
+      {badge && (
+        <div className="absolute top-0 right-0 z-20 inline-flex items-center gap-1 rounded-bl-2xl rounded-tr-3xl bg-gradient-to-r from-rose-500 to-pink-500 px-3.5 py-1 text-[11px] font-semibold tracking-wide text-white shadow-sm pointer-events-none">
+          <Sparkles className="w-3 h-3" />
+          <span>{badge}</span>
+        </div>
+      )}
+
       {/* 顶部内发光高光，增加卡片立体感 */}
-      <div className="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/10 pointer-events-none mix-blend-overlay opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div
+        className={cn(
+          "absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/15 pointer-events-none mix-blend-overlay transition-opacity duration-500",
+          featured ? "opacity-60 group-hover:opacity-100" : "opacity-0 group-hover:opacity-100"
+        )}
+      />
 
       {/* 底部环境光晕，让图标色渗入背景 */}
       <div className={cn(
         "absolute inset-0 pointer-events-none transition-opacity duration-500 bg-gradient-to-r to-transparent",
-        disabled ? "opacity-50" : "opacity-0 group-hover:opacity-100",
+        disabled
+          ? "opacity-50"
+          : featured
+            ? "opacity-80 group-hover:opacity-100"
+            : "opacity-0 group-hover:opacity-100",
         bgGradientClass
       )} />
 
       {/* 调整后的图标层：完全收入卡片内部，尺寸克制 */}
       <div className={cn(
-        "absolute left-6 top-1/2 -translate-y-1/2 w-24 h-24 transition-transform duration-500 will-change-transform drop-shadow-xl pointer-events-none",
+        "absolute left-6 top-1/2 -translate-y-1/2 transition-transform duration-500 will-change-transform drop-shadow-xl pointer-events-none",
+        featured ? "w-[100px] h-[100px]" : "w-24 h-24",
         disabled ? "-rotate-6 scale-[1.05] opacity-80" : "-rotate-6 group-hover:scale-[1.1] group-hover:-rotate-3"
       )}>
         <Icon className="w-full h-full object-contain" isLoading={isLoading} />
@@ -81,8 +117,25 @@ const ExportCard = ({
 
       {/* 文本内容说明 */}
       <div className="relative z-10 flex flex-col pointer-events-none">
-        <h3 className="font-semibold text-[17px] mb-1.5 tracking-tight text-foreground/90 transition-colors">{title}</h3>
-        <p className="text-[13px] text-muted-foreground/75 leading-relaxed line-clamp-3 group-hover:text-muted-foreground/90 transition-colors">
+        <h3
+          className={cn(
+            "mb-1.5 tracking-tight transition-colors",
+            badge && "pr-14",
+            featured
+              ? "font-bold text-[18px] text-foreground"
+              : "font-semibold text-[16px] text-foreground/90"
+          )}
+        >
+          {title}
+        </h3>
+        <p
+          className={cn(
+            "text-[13px] leading-relaxed transition-colors",
+            featured
+              ? "text-muted-foreground/90 group-hover:text-foreground/80"
+              : "line-clamp-3 text-muted-foreground/75 group-hover:text-muted-foreground/90"
+          )}
+        >
           {description}
         </p>
       </div>
@@ -279,8 +332,23 @@ const PdfExport = ({ children }: { children?: React.ReactNode }) => {
               isLoading={isExporting}
               isDisabled={isLoading}
               onClick={handleExport}
-              bgGradientClass="from-rose-500/10 dark:from-rose-500/20"
-              hoverBorderClass="hover:border-rose-500/40 hover:ring-1 hover:ring-rose-500/20"
+              featured
+              badge={t("modal.recommended")}
+              featuredClass="border-rose-500/35 dark:border-rose-400/35 bg-gradient-to-br from-rose-500/[0.06] via-card to-card ring-1 ring-rose-500/15 dark:ring-rose-400/15"
+              bgGradientClass="from-rose-500/12 dark:from-rose-500/22"
+              hoverBorderClass="hover:border-rose-500/55 hover:ring-rose-500/30"
+            />
+            <ExportCard
+              icon={PrintGlassIcon}
+              title={t("button.print")}
+              description={t("modal.printDesc")}
+              isLoading={isPrinting}
+              isDisabled={isLoading}
+              onClick={handlePrint}
+              featured
+              featuredClass="border-sky-500/30 dark:border-sky-400/30 bg-gradient-to-br from-sky-500/[0.05] via-card to-card ring-1 ring-sky-500/10 dark:ring-sky-400/15"
+              bgGradientClass="from-sky-500/12 dark:from-sky-500/22"
+              hoverBorderClass="hover:border-sky-500/50 hover:ring-sky-500/25"
             />
             <ExportCard
               icon={PdfGlassIcon}
@@ -301,16 +369,6 @@ const PdfExport = ({ children }: { children?: React.ReactNode }) => {
               onClick={handleLongPageImageExport}
               bgGradientClass="from-teal-500/10 dark:from-teal-500/20"
               hoverBorderClass="hover:border-teal-500/40 hover:ring-1 hover:ring-teal-500/20"
-            />
-            <ExportCard
-              icon={PrintGlassIcon}
-              title={t("button.print")}
-              description={t("modal.printDesc")}
-              isLoading={isPrinting}
-              isDisabled={isLoading}
-              onClick={handlePrint}
-              bgGradientClass="from-sky-500/10 dark:from-sky-500/20"
-              hoverBorderClass="hover:border-sky-500/40 hover:ring-1 hover:ring-sky-500/20"
             />
             <ExportCard
               icon={JsonGlassIcon}

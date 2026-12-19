@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations, useLocale } from "@/i18n/compat/client";
 import { useRouter } from "@/lib/navigation";
-import { Plus, Settings, AlertCircle } from "lucide-react";
+import { Plus, Settings, AlertCircle, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,7 +16,12 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { getConfig, getFileHandle } from "@/utils/fileSystem";
 import { useShallow } from "zustand/react/shallow";
-import { useResumeStore } from "@/store/useResumeStore";
+import {
+    cancelPendingResumeSyncs,
+    getPendingResumeSyncIds,
+    useResumeStore,
+} from "@/store/useResumeStore";
+import { syncResumesFromDirectory } from "@/utils/resumeFileSync";
 import { useAIConfigStore } from "@/store/useAIConfigStore";
 import { DEFAULT_TEMPLATES } from "@/config";
 import { CreateResumeModal } from "./CreateResumeModal";
@@ -35,6 +40,7 @@ import { requestPdfImport, pdfImportErrorMessage } from "@/lib/pdf-import-client
 import { ResumeImportError, validateResume, type ImportedResumeContent } from "@/lib/resume-import-schema";
 import { ResumeImportPreview } from "./ResumeImportPreview";
 import { MarkdownImportDialog } from "./MarkdownImportDialog";
+import ConfirmDialog from "@/components/shared/ConfirmDialog";
 const PDF_IMAGE_QUALITY = 0.82;
 const PDF_MAX_IMAGE_WIDTH = 1600;
 type PendingImport = { content: ImportedResumeContent; fileName: string; source: "pdf" | "markdown"; warnings: string[] };
@@ -48,6 +54,7 @@ export const ResumeWorkbench = () => {
         addResume,
         deleteResume,
         createResume,
+        updateResumeFromFile,
     } = useResumeStore(
         useShallow((state) => ({
             resumes: state.resumes,
@@ -55,6 +62,7 @@ export const ResumeWorkbench = () => {
             addResume: state.addResume,
             deleteResume: state.deleteResume,
             createResume: state.createResume,
+            updateResumeFromFile: state.updateResumeFromFile,
         }))
     );
     const aiConfig = useAIConfigStore();
@@ -69,6 +77,8 @@ export const ResumeWorkbench = () => {
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
     const [isImportDialogOpen, setIsImportDialogOpen] = useState(false);
     const [isImporting, setIsImporting] = useState(false);
+    const [isSyncing, setIsSyncing] = useState(false);
+    const [directorySyncConfirmMode, setDirectorySyncConfirmMode] = useState<"default" | "unsaved" | null>(null);
     const jsonFileInputRef = useRef<HTMLInputElement>(null);
     const pdfFileInputRef = useRef<HTMLInputElement>(null);
 
@@ -87,6 +97,45 @@ export const ResumeWorkbench = () => {
 
         loadSavedConfig();
     }, []);
+
+    const performDirectorySync = async () => {
+        setIsSyncing(true);
+        cancelPendingResumeSyncs();
+        try {
+            const result = await syncResumesFromDirectory(updateResumeFromFile, {
+                force: true,
+                getCurrentResume: (id) => useResumeStore.getState().resumes[id],
+            });
+            if (result.status === "not-configured") {
+                toast.error(t("previewDock.reload.not-configured"));
+                return;
+            }
+            const summary = t("dashboard.resumes.reload.result", {
+                added: result.added,
+                updated: result.updated,
+                skipped: result.skipped,
+                failed: result.failed,
+            });
+            if (result.failed > 0) {
+                toast.warning(summary, {
+                    description: result.failedFiles.length
+                        ? result.failedFiles.join(", ")
+                        : undefined,
+                });
+            } else {
+                toast.success(summary);
+            }
+        } finally {
+            setIsSyncing(false);
+        }
+    };
+
+    const requestDirectorySync = () => {
+        if (isSyncing) return;
+        setDirectorySyncConfirmMode(
+            getPendingResumeSyncIds().length > 0 ? "unsaved" : "default"
+        );
+    };
 
     const handleCreateFromModal = (templateId: string | null) => {
         const isBlank = !templateId;
@@ -327,6 +376,16 @@ export const ResumeWorkbench = () => {
                         {t("dashboard.resumes.myResume")}
                     </h1>
                     <div className="flex items-center space-x-2">
+                        {hasConfiguredFolder && (
+                            <Button
+                                variant="outline"
+                                onClick={requestDirectorySync}
+                                disabled={isSyncing}
+                            >
+                                <RefreshCw className={`mr-2 h-4 w-4 ${isSyncing ? "animate-spin" : ""}`} />
+                                {t("dashboard.resumes.reload.action")}
+                            </Button>
+                        )}
                         <AnimatedImportButton onClick={() => setIsImportDialogOpen(true)} t={t} />
                         <motion.div
                             whileHover={{ scale: 1.05 }}
@@ -418,6 +477,30 @@ export const ResumeWorkbench = () => {
                     setPendingImport(null);
                 }} onConfirm={confirmImport} />
                 <MarkdownImportDialog key={markdownDraftKey} open={isMarkdownDialogOpen} connection={markdownConnection} onOpenChange={setIsMarkdownDialogOpen} onConfigure={() => router.push("/app/dashboard/ai")} onParsed={(content, fileName, warnings) => setPendingImport({ content, fileName, warnings, source: "markdown" })} />
+                <ConfirmDialog
+                    open={directorySyncConfirmMode !== null}
+                    onOpenChange={(open) => {
+                        if (!open) setDirectorySyncConfirmMode(null);
+                    }}
+                    title={t(
+                        directorySyncConfirmMode === "unsaved"
+                            ? "dashboard.resumes.reload.unsavedConfirmTitle"
+                            : "dashboard.resumes.reload.confirmTitle"
+                    )}
+                    description={t(
+                        directorySyncConfirmMode === "unsaved"
+                            ? "dashboard.resumes.reload.unsavedConfirmDescription"
+                            : "dashboard.resumes.reload.confirmDescription"
+                    )}
+                    cancelLabel={t("common.cancel")}
+                    confirmLabel={t("dashboard.resumes.reload.confirm")}
+                    destructive={directorySyncConfirmMode === "unsaved"}
+                    onConfirm={() => {
+                        setDirectorySyncConfirmMode(null);
+                        void performDirectorySync();
+                    }}
+                />
+
                 <ImportResumeDialog
                     modelLabel={isPdfImportConfigured(pdfConnection) && pdfConnection ? modelDisplayName(pdfConnection) : t("dashboard.resumes.importDialog.modelNotConfigured")}
                     markdownModelLabel={isModelConfigured(markdownConnection) && markdownConnection ? modelDisplayName(markdownConnection) : t("dashboard.resumes.importDialog.modelNotConfigured")}

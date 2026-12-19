@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { createResumePersistence } from "./resumePersistence";
 import { getFileHandle, verifyPermission } from "@/utils/fileSystem";
+import { noteResumeFileVersion } from "@/utils/resumeFileSync";
 import {
   BasicInfo,
   Education,
@@ -34,8 +35,9 @@ import {
 } from "./resumeHistory";
 
 interface PendingSync {
-  timer: ReturnType<typeof setTimeout>;
+  timer?: ReturnType<typeof setTimeout>;
   prevResume?: ResumeData;
+  revision: number;
 }
 
 interface ResumeStore {
@@ -56,7 +58,8 @@ interface ResumeStore {
   setActiveResume: (resumeId: string) => void;
   updateResumeFromFile: (
     resume: ResumeData,
-    sourceModifiedAt?: number
+    sourceModifiedAt?: number,
+    options?: { force?: boolean }
   ) => boolean;
   undo: () => void;
   redo: () => void;
@@ -215,7 +218,8 @@ const normalizeImportedResume = (
 // 同步简历到文件系统
 const syncResumeToFile = async (
   resumeData: ResumeData,
-  prevResume?: ResumeData
+  prevResume?: ResumeData,
+  isCurrent: () => boolean = () => true
 ) => {
   if (typeof window === "undefined" || typeof indexedDB === "undefined") {
     return;
@@ -231,6 +235,8 @@ const syncResumeToFile = async (
     if (!hasPermission) {
       return;
     }
+
+    if (!isCurrent()) return;
 
     const dirHandle = handle as FileSystemDirectoryHandle;
 
@@ -253,6 +259,10 @@ const syncResumeToFile = async (
     const writable = await fileHandle.createWritable();
     await writable.write(JSON.stringify(resumeData, null, 2));
     await writable.close();
+    if (isCurrent()) {
+      const file = await fileHandle.getFile();
+      noteResumeFileVersion(resumeData.id, file.lastModified);
+    }
   } catch (error) {
     console.error("Error syncing resume to file:", error);
   }
@@ -260,15 +270,29 @@ const syncResumeToFile = async (
 
 // 防抖同步：按简历合并高频写入，避免不同简历之间互相取消文件同步
 const pendingSyncs = new Map<string, PendingSync>();
+const syncRevisions = new Map<string, number>();
+
+const nextSyncRevision = (resumeId: string) => {
+  const revision = (syncRevisions.get(resumeId) ?? 0) + 1;
+  syncRevisions.set(resumeId, revision);
+  return revision;
+};
 
 const clearPendingSync = (resumeId: string) => {
+  nextSyncRevision(resumeId);
   const pendingSync = pendingSyncs.get(resumeId);
-  if (!pendingSync) {
-    return;
-  }
-
-  clearTimeout(pendingSync.timer);
+  if (pendingSync?.timer) clearTimeout(pendingSync.timer);
   pendingSyncs.delete(resumeId);
+};
+
+export const hasPendingResumeSync = (resumeId: string) => pendingSyncs.has(resumeId);
+
+export const getPendingResumeSyncIds = () => Array.from(pendingSyncs.keys());
+
+export const cancelPendingResumeSync = (resumeId: string) => clearPendingSync(resumeId);
+
+export const cancelPendingResumeSyncs = () => {
+  for (const resumeId of getPendingResumeSyncIds()) clearPendingSync(resumeId);
 };
 
 const debouncedSyncToFile = (
@@ -281,15 +305,30 @@ const debouncedSyncToFile = (
   }
 
   const prevResumeForSync = pendingSync?.prevResume ?? prevResume;
-  const timer = setTimeout(() => {
-    syncResumeToFile(resumeData, prevResumeForSync);
-    pendingSyncs.delete(resumeData.id);
+  const revision = nextSyncRevision(resumeData.id);
+  const pending: PendingSync = {
+    prevResume: prevResumeForSync,
+    revision,
+  };
+
+  pending.timer = setTimeout(() => {
+    void (async () => {
+      pending.timer = undefined;
+      try {
+        await syncResumeToFile(
+          resumeData,
+          prevResumeForSync,
+          () => syncRevisions.get(resumeData.id) === revision
+        );
+      } finally {
+        if (pendingSyncs.get(resumeData.id) === pending) {
+          pendingSyncs.delete(resumeData.id);
+        }
+      }
+    })();
   }, 1500);
 
-  pendingSyncs.set(resumeData.id, {
-    timer,
-    prevResume: prevResumeForSync,
-  });
+  pendingSyncs.set(resumeData.id, pending);
 };
 
 export const useResumeStore = create(
@@ -398,13 +437,18 @@ export const useResumeStore = create(
       },
 
       // 从文件更新，直接更新resumes
-      updateResumeFromFile: (resume, sourceModifiedAt) => {
+      updateResumeFromFile: (resume, sourceModifiedAt, options) => {
         const localResume = get().resumes[resume.id];
-        if (!shouldImportResumeFromFile(resume, localResume, sourceModifiedAt)) {
+        if (
+          !options?.force &&
+          !shouldImportResumeFromFile(resume, localResume, sourceModifiedAt)
+        ) {
           return false;
         }
 
-        const importedResume = normalizeImportedResume(resume, sourceModifiedAt);
+        const importedResume = options?.force
+          ? resume
+          : normalizeImportedResume(resume, sourceModifiedAt);
         clearHistoryGroup(importedResume.id);
         clearPendingSync(importedResume.id);
 

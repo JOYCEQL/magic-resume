@@ -68,27 +68,68 @@ export const getOptimizedStyles = () => {
   return styles;
 };
 
+const IMAGE_INLINE_TIMEOUT_MS = 8000;
+
+const fetchImageBlobForExport = async (rawSrc: string): Promise<Blob | null> => {
+  const tryFetchBlob = async (url: string): Promise<Blob | null> => {
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(IMAGE_INLINE_TIMEOUT_MS)
+    });
+    if (!response.ok) return null;
+    const contentType = response.headers.get("content-type") || "";
+    if (contentType && !contentType.startsWith("image/") && !contentType.includes("octet-stream")) {
+      return null;
+    }
+    const blob = await response.blob();
+    return blob.size > 0 ? blob : null;
+  };
+
+  try {
+    const directBlob = await tryFetchBlob(rawSrc);
+    if (directBlob) return directBlob;
+  } catch {
+    // 直接请求失败（常见于跨域外链 CORS）时，下面回退走同源代理
+  }
+
+  try {
+    const parsed = new URL(rawSrc, window.location.href);
+    const isHttp = parsed.protocol === "http:" || parsed.protocol === "https:";
+    const isSameOriginProxy =
+      parsed.origin === window.location.origin &&
+      parsed.pathname === "/api/proxy/image";
+    if (!isHttp || isSameOriginProxy) {
+      return null;
+    }
+    return await tryFetchBlob(`/api/proxy/image?url=${encodeURIComponent(parsed.href)}`);
+  } catch {
+    return null;
+  }
+};
+
 export const optimizeImages = async (element: HTMLElement) => {
   const startTime = performance.now();
   const images = element.getElementsByTagName("img");
 
   const imagePromises = Array.from(images)
-    .filter((img) => !img.src.startsWith("data:"))
+    .filter((img) => Boolean(img.src) && !img.src.startsWith("data:"))
     .map(async (img) => {
       try {
-        const response = await fetch(img.src);
-        const blob = await response.blob();
-        return new Promise<void>((resolve) => {
+        const blob = await fetchImageBlobForExport(img.src);
+        if (!blob) return;
+
+        await new Promise<void>((resolve) => {
           const reader = new FileReader();
           reader.onloadend = () => {
-            img.src = reader.result as string;
+            if (typeof reader.result === "string" && reader.result.startsWith("data:")) {
+              img.src = reader.result;
+            }
             resolve();
           };
+          reader.onerror = () => resolve();
           reader.readAsDataURL(blob);
         });
       } catch (error) {
         console.error("Image conversion error:", error);
-        return Promise.resolve();
       }
     });
 
@@ -554,6 +595,84 @@ const getExportFontBaseUrl = (): string | undefined => {
   return origin;
 };
 
+const PDF_RETRY_BASE_DELAY_MS = 800;
+
+const parseServerErrorDetail = async (response: Response): Promise<string> => {
+  try {
+    const rawText = (await response.text()).trim();
+    if (!rawText) return "";
+    try {
+      const parsed = JSON.parse(rawText) as { error?: unknown; stage?: unknown };
+      const stagePart = typeof parsed.stage === "string" ? `[${parsed.stage}] ` : "";
+      const errorPart = typeof parsed.error === "string" ? parsed.error : rawText;
+      return `${stagePart}${errorPart}`;
+    } catch {
+      return rawText.slice(0, 300);
+    }
+  } catch {
+    return "";
+  }
+};
+
+const fetchPdfWithRetry = async (payloadJson: string): Promise<Response> => {
+  const maxAttempts = Math.max(1, PDF_EXPORT_CONFIG.MAX_RETRY + 1);
+  let lastError: Error | null = null;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      const response = await fetch(PDF_EXPORT_CONFIG.SERVER_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: payloadJson,
+        mode: "cors",
+        signal: AbortSignal.timeout(PDF_EXPORT_CONFIG.TIMEOUT)
+      });
+
+      if (response.ok) {
+        return response;
+      }
+
+      const detail = await parseServerErrorDetail(response);
+      const errorMessage = detail
+        ? `PDF generation failed: ${response.status} (${detail})`
+        : `PDF generation failed: ${response.status}`;
+      lastError = new Error(errorMessage);
+
+      // 仅对 5xx 服务端临时故障重试，4xx 参数/权限/体积错误不重试
+      if (response.status < 500 || attempt >= maxAttempts) {
+        throw lastError;
+      }
+
+      console.warn(
+        `[PDF Export] Attempt ${attempt}/${maxAttempts} failed with ${response.status}, retrying...`,
+        detail
+      );
+    } catch (error) {
+      const err = error instanceof Error ? error : new Error(String(error));
+      lastError = err;
+
+      // 明确的非 5xx HTTP 错误直接抛出
+      const isNonRetryableHttp = /^PDF generation failed: 4\d\d/.test(err.message);
+      if (isNonRetryableHttp || attempt >= maxAttempts) {
+        throw err;
+      }
+
+      console.warn(
+        `[PDF Export] Attempt ${attempt}/${maxAttempts} encountered transient error, retrying...`,
+        err.message
+      );
+    }
+
+    await new Promise((resolve) =>
+      setTimeout(resolve, PDF_RETRY_BASE_DELAY_MS * attempt)
+    );
+  }
+
+  throw lastError || new Error("PDF generation failed");
+};
+
 export const exportToPdf = async ({
   elementId,
   title,
@@ -603,23 +722,21 @@ export const exportToPdf = async ({
       }
     `;
 
-    const response = await fetch(PDF_EXPORT_CONFIG.SERVER_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        content: clonedElement.outerHTML,
-        styles,
-        margin: pagePadding
-      }),
-      mode: "cors",
-      signal: AbortSignal.timeout(PDF_EXPORT_CONFIG.TIMEOUT)
+    const normalizedMargin =
+      Number.isFinite(pagePadding) && pagePadding >= 0 ? pagePadding : 0;
+    const payloadJson = JSON.stringify({
+      content: clonedElement.outerHTML,
+      styles,
+      margin: normalizedMargin
     });
 
-    if (!response.ok) {
-      throw new Error(`PDF generation failed: ${response.status}`);
+    if (payloadJson.length > PDF_EXPORT_CONFIG.MAX_CONTENT_SIZE) {
+      console.warn(
+        `[PDF Export] Large payload (${(payloadJson.length / (1024 * 1024)).toFixed(2)}MB) exceeds recommended ${PDF_EXPORT_CONFIG.MAX_CONTENT_SIZE / (1024 * 1024)}MB`
+      );
     }
+
+    const response = await fetchPdfWithRetry(payloadJson);
 
     const blob = await response.blob();
     const fileName = `${getSafeFileName(title)}.pdf`;

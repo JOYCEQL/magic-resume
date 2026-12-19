@@ -150,6 +150,9 @@ export interface Certificate {
 
 export type PublicationStatus = "" | "published" | "accepted" | "preprint" | "submitted";
 
+export const PUBLICATION_LAYOUTS = ["stacked", "compact"] as const;
+export type PublicationLayout = (typeof PUBLICATION_LAYOUTS)[number];
+
 export interface Publication {
   id: string;
   title: string;
@@ -188,6 +191,8 @@ export type GlobalSettings = {
   flexibleHeaderLayout?: boolean | undefined;
   autoOnePage?: boolean | undefined;
   dateFormat?: ResumeDateFormat | undefined;
+  publicationLayout?: PublicationLayout | undefined;
+  publicationGroupByStatus?: boolean | undefined;
 };
 
 export interface ResumeTheme {

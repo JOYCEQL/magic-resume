@@ -67,6 +67,7 @@ Magic Resume is a modern online resume editor that makes creating professional r
 - 🔄 Real-time preview
 - 💾 Auto-save
 - 🔒 Local storage
+- 🌐 Multi-language UI: 中文, English, and العربية (RTL)
 
 ## 🛠️ Tech Stack
 
@@ -159,7 +160,7 @@ Please see the [LICENSE](LICENSE) file for detailed terms.
 ## 🗺️ Roadmap
 
 - [x] AI-assisted writing
-- [x] Multi-language support
+- [x] Multi-language support (Chinese, English, Arabic with RTL)
 - [ ] Support for more resume templates
 - [x] Support for more export formats
 - [x] Import PDF, Markdown, etc.

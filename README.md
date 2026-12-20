@@ -27,11 +27,12 @@ Magic Resume is a modern online resume editor that makes creating professional r
 <table>
   <tr>
     <td width="22%" align="center" valign="middle">
-      <a href="https://www.rapidproxy.io/?ref=ma"><img src="./images/rapidproxy-banner.jpg" alt="Rapidproxy residential proxies" width="140" /></a>
+      <a href="https://www.rapidproxy.io/?ref=ma"><img src="./images/rapidproxy-banner.jpg" alt="Rapidproxy global residential proxies. Save 10% with RAPID10." width="140" /></a>
     </td>
     <td valign="middle">
-      <a href="https://www.rapidproxy.io/?ref=ma"><strong>Rapidproxy</strong></a> · <strong>10% off</strong> with <code>RAPID10</code><br />
-      90M+ residential IPs across 195+ countries and regions. Bandwidth never expires.
+      <a href="https://www.rapidproxy.io/?ref=ma"><strong>Rapidproxy</strong></a> · Global Residential Proxies<br />
+      Offers 90M+ residential IPs across 195+ countries and regions for data collection, automation, and access to regional content. Supports HTTP(S), SOCKS5, IP rotation, sticky sessions, and concurrent requests at scale. Purchased bandwidth never expires.<br />
+      Use code <code>RAPID10</code> for <strong>10% off</strong> &nbsp;·&nbsp; <a href="https://www.rapidproxy.io/?ref=ma"><strong>Try Rapidproxy →</strong></a>
     </td>
   </tr>
   <tr>

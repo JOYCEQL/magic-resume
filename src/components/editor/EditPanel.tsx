@@ -145,7 +145,7 @@ export function EditPanel() {
   return (
     <motion.div
       className={cn(
-        "w-full h-full border-r overflow-y-auto",
+        "w-full h-full border-e overflow-y-auto",
         "bg-background border-border"
       )}
     >

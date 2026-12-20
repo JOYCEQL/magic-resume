@@ -87,8 +87,8 @@ export default function SchoolLogoSearch({ schoolName, disabled, onSelect }: Pro
       )}
       <ul id={resultsId} className="divide-y rounded-lg border" aria-label={t("results")}>
         {results.map(school => {
-          const name = locale === "en" ? school.nameEn : school.name;
-          const otherName = locale === "en" ? school.name : school.nameEn;
+          const name = (locale === "en" || locale === "ar") ? school.nameEn : school.name;
+          const otherName = (locale === "en" || locale === "ar") ? school.name : school.nameEn;
           return (
             <li key={school.id} className="flex items-center gap-1 pr-3">
               <button

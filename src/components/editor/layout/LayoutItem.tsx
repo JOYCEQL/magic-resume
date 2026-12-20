@@ -54,10 +54,10 @@ const LayoutItem = ({
         )}
         onClick={() => setActiveSection(item.id)}
       >
-        <div className="flex items-center p-3 pl-[32px] space-x-3">
+        <div className="flex items-center p-3 ps-[32px] space-x-3">
           <span
             className={cn(
-              "text-lg  ml-[12px]",
+              "text-lg  ms-[12px]",
               "text-muted-foreground group-hover:text-foreground transition-colors"
             )}
           >
@@ -115,7 +115,7 @@ const LayoutItem = ({
         <div className="flex flex-1 items-center">
           <span
             className={cn(
-              "text-lg mr-2",
+              "text-lg me-2",
               "text-muted-foreground group-hover:text-foreground transition-colors"
             )}
           >
@@ -130,7 +130,7 @@ const LayoutItem = ({
               toggleSectionVisibility(item.id);
             }}
             className={cn(
-              "p-1.5 rounded-md mr-2",
+              "p-1.5 rounded-md me-2",
               "hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
             )}
           >

@@ -110,7 +110,7 @@ function PublicationItem({ item, expanded, onToggle, onChange, onDelete }: {
               {[item.venue, item.date, item.status && t(`statuses.${item.status}`)].filter(Boolean).join(" · ") || t("itemHint")}
             </p>
           </div>
-          <div className="flex items-center gap-2 ml-4 shrink-0">
+          <div className="flex items-center gap-2 ms-4 shrink-0">
             <Button
               variant="ghost"
               size="sm"
@@ -223,7 +223,7 @@ function PublicationItem({ item, expanded, onToggle, onChange, onDelete }: {
                         {isSelected && <Check className="h-3 w-3 stroke-[2.5]" />}
                         <span>{author}</span>
                         {isOwner && !isSelected && (
-                          <span className="ml-0.5 rounded px-1 py-0.2 text-[10px] bg-muted text-muted-foreground font-normal">
+                          <span className="ms-0.5 rounded px-1 py-0.2 text-[10px] bg-muted text-muted-foreground font-normal">
                             {t("selfBadge")}
                           </span>
                         )}
@@ -297,7 +297,7 @@ export default function PublicationsPanel() {
           <BookOpen className="mx-auto mb-3 h-7 w-7 text-muted-foreground" aria-hidden="true" />
           <h3 className="text-sm font-medium">{t("emptyTitle")}</h3>
           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{t("emptyDescription")}</p>
-          <Button onClick={add} className="mt-5"><Plus className="mr-2 h-4 w-4" />{t("addFirst")}</Button>
+          <Button onClick={add} className="mt-5"><Plus className="me-2 h-4 w-4" />{t("addFirst")}</Button>
         </div>
       ) : (
         <>
@@ -313,7 +313,7 @@ export default function PublicationsPanel() {
               onChange={(patch) => save(items.map((entry) => entry.id === item.id ? { ...entry, ...patch } : entry))}
               onDelete={() => { save(items.filter((entry) => entry.id !== item.id)); if (expandedId === item.id) setExpandedId(null); }} />)}
           </Reorder.Group>
-          <Button onClick={add} variant="outline" className="w-full border-dashed"><Plus className="mr-2 h-4 w-4" />{t("add")}</Button>
+          <Button onClick={add} variant="outline" className="w-full border-dashed"><Plus className="me-2 h-4 w-4" />{t("add")}</Button>
         </>
       )}
     </div>

@@ -368,7 +368,7 @@ const renderPublicationsSection = (title: string, resume: ResumeData, dateContex
         parts.push(
           doi
             ? `[doi: ${escapeMarkdownText(doi)}](<${safeLink}>)`
-            : `[${locale === "en" ? "Paper" : "论文链接"}](<${safeLink}>)`
+            : `[${(locale === "en" || locale === "ar") ? "Paper" : "论文链接"}](<${safeLink}>)`
         );
       }
 
@@ -380,7 +380,7 @@ const renderPublicationsSection = (title: string, resume: ResumeData, dateContex
     }
 
     const meta = [item.venue, date, getPublicationStatusLabel(item.status, locale)].filter(Boolean).map(escapeMarkdownText).join(" | ");
-    return [item.title && `### ${escapeMarkdownText(item.title)}`, authors, meta, safeLink && `[${locale === "en" ? "Paper" : "论文链接"}](<${safeLink}>)`, escapeMarkdownText(item.description)]
+    return [item.title && `### ${escapeMarkdownText(item.title)}`, authors, meta, safeLink && `[${(locale === "en" || locale === "ar") ? "Paper" : "论文链接"}](<${safeLink}>)`, escapeMarkdownText(item.description)]
       .filter(Boolean).join("\n\n");
   };
 

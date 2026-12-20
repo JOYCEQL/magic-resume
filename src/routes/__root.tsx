@@ -15,10 +15,11 @@ import { NextIntlClientProvider } from "@/i18n/compat/client";
 import { useEffect, useState } from "react";
 import zhMessages from "@/i18n/locales/zh.json";
 import enMessages from "@/i18n/locales/en.json";
+import arMessages from "@/i18n/locales/ar.json";
 import { Providers } from "@/app/providers";
 import { getLocaleFromPathname, getPreferredLocale } from "@/i18n/runtime";
 import { LOCALE_CHANGE_EVENT } from "@/hooks/useLocaleSwitch";
-import type { Locale } from "@/i18n/config";
+import { locales, type Locale } from "@/i18n/config";
 import { ReactGrab } from "@/components/dev/ReactGrab";
 
 export const Route = createRootRoute({
@@ -81,7 +82,7 @@ function RootComponent() {
   useEffect(() => {
     const handleLocaleChange = (e: Event) => {
       const customEvent = e as CustomEvent<Locale>;
-      if (customEvent.detail && (customEvent.detail === "zh" || customEvent.detail === "en")) {
+      if (customEvent.detail && locales.includes(customEvent.detail)) {
         setLocale(customEvent.detail);
       }
     };
@@ -91,14 +92,21 @@ function RootComponent() {
     };
   }, []);
 
-  const messages = locale === "en" ? enMessages : zhMessages;
+  const messages = locale === "en" ? enMessages : locale === "ar" ? arMessages : zhMessages;
 
   useEffect(() => {
     document.cookie = `NEXT_LOCALE=${locale}; path=/; max-age=31536000; SameSite=Lax`;
   }, [locale]);
 
+  // React does not patch <html> attributes after hydration (suppressHydrationWarning),
+  // so keep lang and dir in sync with the active locale on every change.
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+  }, [locale]);
+
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} suppressHydrationWarning>
       <head>
         <HeadContent />
         {/* Discover editor styles before the browser-only service chunk loads. */}

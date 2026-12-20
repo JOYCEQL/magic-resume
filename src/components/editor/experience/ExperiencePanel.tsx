@@ -49,7 +49,7 @@ const ExperiencePanel = () => {
         ))}
 
         <Button onClick={handleCreateProject} className="w-full">
-          <PlusCircle className="w-4 h-4 mr-2" />
+          <PlusCircle className="w-4 h-4 me-2" />
           {t("addButton")}
         </Button>
       </Reorder.Group>

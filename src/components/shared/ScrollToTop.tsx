@@ -51,7 +51,7 @@ const ScrollToTop = () => {
 
       {/* 回到顶部按钮 */}
       <div
-        className={`fixed bottom-8 right-8 transition-all duration-500 z-50
+        className={`fixed bottom-8 end-8 transition-all duration-500 z-50
           ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4 pointer-events-none"}`}
       >
         <Button

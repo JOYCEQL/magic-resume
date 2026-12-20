@@ -147,6 +147,7 @@ const PreviewPanel = React.forwardRef<HTMLDivElement, PreviewPanelProps>(
             <div
               ref={resumeContentRef}
               id="resume-preview"
+              dir="ltr"
               data-resume-document
               data-auto-one-page={autoOnePageEnabled}
               data-page-count={pageCount}

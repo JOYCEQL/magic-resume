@@ -8,7 +8,7 @@ export const publicationStatusLabels: Record<"zh" | "en", Record<PublicationStat
 };
 
 export const getPublicationStatusLabel = (status: PublicationStatus, locale: string) =>
-  publicationStatusLabels[locale === "en" ? "en" : "zh"][status] || "";
+  publicationStatusLabels[locale === "en" || locale === "ar" ? "en" : "zh"][status] || "";
 
 export function normalizePublicationLayout(value?: unknown): PublicationLayout {
   return value === "compact" ? "compact" : "stacked";

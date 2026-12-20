@@ -100,9 +100,9 @@ function StackedPublicationItem({
               rel="noopener noreferrer"
               onClick={(event) => event.stopPropagation()}
               className="underline underline-offset-2"
-              aria-label={`${locale === "en" ? "Read paper" : "查看论文"}: ${item.title}`}
+              aria-label={`${(locale === "en" || locale === "ar") ? "Read paper" : "查看论文"}: ${item.title}`}
             >
-              {doi ? "DOI" : locale === "en" ? "Paper" : "论文链接"}
+              {doi ? "DOI" : (locale === "en" || locale === "ar") ? "Paper" : "论文链接"}
             </a>
           )}
         </div>
@@ -229,9 +229,9 @@ function CompactPublicationItem({
         rel="noopener noreferrer"
         onClick={(event) => event.stopPropagation()}
         className={doi ? "text-subtitleFont hover:underline underline-offset-2" : "text-subtitleFont underline underline-offset-2"}
-        aria-label={`${locale === "en" ? "Read paper" : "查看论文"}: ${item.title}`}
+        aria-label={`${(locale === "en" || locale === "ar") ? "Read paper" : "查看论文"}: ${item.title}`}
       >
-        {doi ? `doi: ${doi}` : `[${locale === "en" ? "Paper" : "论文链接"}]`}
+        {doi ? `doi: ${doi}` : `[${(locale === "en" || locale === "ar") ? "Paper" : "论文链接"}]`}
       </a>
     );
   }

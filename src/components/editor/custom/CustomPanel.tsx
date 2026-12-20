@@ -37,7 +37,7 @@ const CustomPanel = memo(({ sectionId }: { sectionId: string }) => {
         ))}
 
         <Button onClick={handleCreateItem} className={cn("w-full")}>
-          <PlusCircle className="w-4 h-4 mr-2" />
+          <PlusCircle className="w-4 h-4 me-2" />
           添加
         </Button>
       </Reorder.Group>

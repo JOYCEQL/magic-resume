@@ -221,5 +221,5 @@ export function groupPublicationsByStatus(items: Publication[], enabled: boolean
 
 export function getPublicationGroupHeading(key: PublicationGroupKey, locale: string): string {
   if (key !== "inProgress") return "";
-  return locale === "en" ? "Manuscripts Under Review / Preprints" : "在投 / 预印本";
+  return locale === "en" || locale === "ar" ? "Manuscripts Under Review / Preprints" : "在投 / 预印本";
 }

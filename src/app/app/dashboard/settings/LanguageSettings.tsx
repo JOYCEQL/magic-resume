@@ -100,7 +100,7 @@ export default function LanguageSettings() {
 
       <fieldset className="mt-5 min-w-0">
         <legend className="sr-only">{t("title")}</legend>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {languageOptions.map((option) => {
             const { value, labelKey } = option;
             const isSelected = locale === value;

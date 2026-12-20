@@ -1,12 +1,25 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Check, Menu, X } from "lucide-react";
 import { useTranslations } from "@/i18n/compat/client";
 import { useLocaleSwitch } from "@/hooks/useLocaleSwitch";
+import type { Locale } from "@/i18n/config";
 import Link from "@/lib/link";
 import Logo from "@/components/shared/Logo";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { LandingGitHubStars } from "./LandingGitHubStars";
 import { ContactPopover } from "@/components/shared/ContactPopover";
 import atomGitIcon from "@/assets/landing/atomgit.png";
+
+const LANDING_LOCALES: { code: Locale; short: string; label: string }[] = [
+  { code: "zh", short: "中", label: "简体中文" },
+  { code: "en", short: "EN", label: "English" },
+  { code: "ar", short: "ع", label: "العربية" },
+];
 
 function AtomGitLink() {
   return (
@@ -49,14 +62,34 @@ export default function LandingHeader() {
           <span>{locale === "zh" ? "魔方简历" : "Magic Resume"}</span>
         </Link>
         <div className="landing-header-actions">
-          <Link
-            href={locale === "zh" ? "/en" : "/zh"}
-            onClick={() => switchLocale(locale === "zh" ? "en" : "zh")}
-            className="landing-icon-button landing-language cursor-pointer"
-            aria-label={t("nav.language")}
-          >
-            {locale === "zh" ? "EN" : "中"}
-          </Link>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className="landing-icon-button landing-language cursor-pointer"
+                aria-label={t("nav.language")}
+              >
+                {LANDING_LOCALES.find((item) => item.code === locale)?.short ?? "中"}
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="min-w-[128px]">
+              {LANDING_LOCALES.map((item) => (
+                <DropdownMenuItem
+                  key={item.code}
+                  asChild
+                  className="cursor-pointer justify-between"
+                >
+                  <Link
+                    href={`/${item.code}`}
+                    onClick={() => switchLocale(item.code)}
+                  >
+                    <span>{item.label}</span>
+                    {locale === item.code && <Check className="h-3.5 w-3.5" />}
+                  </Link>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
           {locale === "zh" && (
             <div className="landing-header-github">
               <Link

@@ -32,6 +32,7 @@ import {
   AI_PROVIDER_DEFINITIONS,
   BUILTIN_AI_MODELS,
   createBuiltinModelProfile,
+  createModelProfile,
   isModelConfigured,
   modelSupportsPdf,
   type AIModelProfile,
@@ -285,6 +286,11 @@ export default function AISettingsPage() {
     const catalog = BUILTIN_AI_MODELS[item];
     const providerModels = models.filter((model) => model.provider === item);
 
+    // 88API needs a credential before its first model can be discovered.
+    if (item === "88api" && !providerModels.length) {
+      saveModel({ ...createModelProfile(item, "credential:88api"), apiKey });
+    }
+
     for (const model of catalog) {
       const existing = providerModels.find(
         (profile) => profile.model === model.id,
@@ -505,20 +511,29 @@ export default function AISettingsPage() {
                       }}
                       className={cn(
                         "group relative flex w-48 shrink-0 items-center gap-3 rounded-xl px-3 py-3 text-left transition-[background-color,border-color,box-shadow,transform] duration-150 active:scale-[0.985] motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/30 focus-visible:ring-offset-2 md:w-full",
+                        item === "88api" && "w-64",
                         active
-                          ? "border border-border/70 bg-white text-foreground shadow-[0_1px_2px_rgba(28,28,24,0.04),0_3px_8px_rgba(28,28,24,0.035)] dark:bg-secondary"
+                          ? "border border-[#cbdced] bg-[#e7eff8] text-[#1f4268] shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] dark:border-sky-300/20 dark:bg-sky-300/10 dark:text-sky-100 dark:shadow-none"
                           : "border border-transparent text-foreground/75 hover:bg-secondary/50 hover:text-foreground",
                       )}
                     >
-                      <ProviderMark provider={item} compact />
+                      <ProviderMark
+                        provider={item}
+                        compact
+                        className={cn(
+                          "transition-colors motion-reduce:transition-none",
+                          active && "bg-white/75 dark:bg-white/10",
+                        )}
+                      />
                       <span className="min-w-0 flex-1">
-                        <span className="flex items-center justify-between">
-                          <span className={cn("truncate text-sm", active ? "font-semibold" : "font-medium")}>
-                            {t(`providers.${item}`)}
-                          </span>
-                          {active && (
-                            <Check className="h-3.5 w-3.5 text-primary shrink-0" />
+                        <span
+                          className={cn(
+                            "block text-sm",
+                            item === "88api" ? "break-keep" : "truncate",
+                            active ? "font-semibold" : "font-medium",
                           )}
+                        >
+                          {t(`providers.${item}`)}
                         </span>
                         <span className="mt-0.5 flex items-center gap-1.5">
                           <span
@@ -555,7 +570,7 @@ export default function AISettingsPage() {
                 <a
                   href={providerDefinition.keyUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel={provider === "88api" ? "sponsored noreferrer" : "noreferrer"}
                   className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-border bg-white/70 px-3 text-xs font-medium text-foreground/80 transition-colors hover:border-foreground/20 hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:bg-secondary/50"
                 >
                   <span>{t("getKey")}</span>
@@ -566,6 +581,23 @@ export default function AISettingsPage() {
                 )}
               </div>
             </div>
+
+            {provider === "88api" && (
+              <div className="mt-4 space-y-1 text-xs leading-5 text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-x-3">
+                  <span className="font-medium text-foreground">{t("api88.thanks")}</span>
+                  <a
+                    href="https://88api.net"
+                    target="_blank"
+                    rel="sponsored noreferrer"
+                    className="inline-flex items-center gap-1 underline-offset-4 hover:underline"
+                  >
+                    88api.net <ExternalLink aria-hidden="true" className="h-3 w-3" />
+                  </a>
+                </div>
+                <p>{t("api88.description")}</p>
+              </div>
+            )}
 
             {/* API Key Input Section */}
             <div className="mt-6 space-y-3">

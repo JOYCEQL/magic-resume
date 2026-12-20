@@ -49,6 +49,18 @@ test("OpenAI-compatible providers list models with bearer auth", async () => {
   });
 });
 
+test("88API discovers the key's models under /v1 with bearer auth", async () => {
+  const response = await handleModelsRequest(
+    modelsRequest({ provider: "88api", apiKey: "local-test-key" }),
+    async (url, options) => {
+      assert.equal(String(url), "https://api.88api.net/v1/models");
+      assert.equal(new Headers(options?.headers).get("Authorization"), "Bearer local-test-key");
+      return Response.json({ data: [{ id: "test-chat" }] });
+    },
+  );
+  assert.deepEqual(await response.json(), { models: [{ id: "test-chat" }] });
+});
+
 test("custom OpenAI-compatible endpoints are normalized before listing", async () => {
   const requests: string[] = [];
   await handleModelsRequest(

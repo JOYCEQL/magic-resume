@@ -26,15 +26,21 @@ Magic Resume is a modern online resume editor that makes creating professional r
 
 <table>
   <tr>
-    <td width="324" align="center" valign="middle">
-      <a href="https://www.rapidproxy.io/?ref=ma">
-        <img src="./images/rapidproxy-banner.jpg" alt="Rapidproxy global residential proxies. Save 10% with RAPID10." width="300" />
-      </a>
+    <td width="22%" align="center" valign="middle">
+      <a href="https://www.rapidproxy.io/?ref=ma"><img src="./images/rapidproxy-banner.jpg" alt="Rapidproxy residential proxies" width="140" /></a>
     </td>
     <td valign="middle">
-      <p><a href="https://www.rapidproxy.io/?ref=ma"><strong>Rapidproxy</strong></a> · Global Residential Proxies</p>
-      <p>Offers 90M+ residential IPs across 195+ countries and regions for data collection, automation, and access to regional content. Supports HTTP(S), SOCKS5, IP rotation, sticky sessions, and concurrent requests at scale. Purchased bandwidth never expires.</p>
-      <p>Use code <code>RAPID10</code> for <strong>10% off</strong> &nbsp;·&nbsp; <a href="https://www.rapidproxy.io/?ref=ma"><strong>Try Rapidproxy →</strong></a></p>
+      <a href="https://www.rapidproxy.io/?ref=ma"><strong>Rapidproxy</strong></a> · <strong>10% off</strong> with <code>RAPID10</code><br />
+      90M+ residential IPs across 195+ countries and regions. Bandwidth never expires.
+    </td>
+  </tr>
+  <tr>
+    <td width="22%" align="center" valign="middle">
+      <a href="https://88api.ai/sign-up?aff=kJBJ"><img src="./images/88api-banner.png" alt="88API Token Aggregator" width="140" /></a>
+    </td>
+    <td valign="middle">
+      <a href="https://88api.ai/sign-up?aff=kJBJ"><strong>88API Token Aggregator</strong></a> · <a href="https://88api.ai/sign-up?aff=kJBJ">Sign&nbsp;up</a><br />
+      One API for text, image, audio and video models. Available in AI Providers.
     </td>
   </tr>
 </table>

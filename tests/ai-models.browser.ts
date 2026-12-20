@@ -8,6 +8,50 @@ const artifacts = "node_modules/.cache/ai-models";
 await mkdir(artifacts, { recursive: true });
 
 for (const engine of [chromium, webkit]) {
+  test(`${engine.name()}: 88API keeps its key independent of discovered models`, async (t) => {
+    const browser = await engine.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage();
+    const baseUrl = "https://api.88api.net/v1";
+    const key = page.getByLabel("API 密钥", { exact: true });
+    const header = page.getByTestId("provider-header");
+    const model = "gpt-4.1-local-review";
+    await page.route("**/api/models", (route) =>
+      route.fulfill({ json: { models: [{ id: model }] } }),
+    );
+    await page.route("**/api/ai-test", (route) => route.fulfill({ json: { ok: true } }));
+    await page.goto(`${origin}/app/dashboard/ai`);
+    await header.getByText("OrcaRouter", { exact: true }).waitFor();
+    await page.getByRole("button", { name: /88API Token聚合平台/ }).click();
+    assert.equal(await header.getByRole("link").getAttribute("href"), "https://88api.ai/sign-up?aff=kJBJ");
+    assert.equal(await page.getByRole("link", { name: "88api.net" }).getAttribute("href"), "https://88api.net");
+    await key.fill("local-test-key");
+    await page.reload();
+    await header.getByText("88API Token聚合平台").waitFor();
+    assert.equal(await key.inputValue(), "local-test-key");
+    const discovery = page.waitForRequest("**/api/models");
+    await page.getByRole("button", { name: "获取模型列表" }).click();
+    assert.deepEqual((await discovery).postDataJSON(), { provider: "88api", apiKey: "local-test-key", baseUrl });
+    await page.getByRole("button", { name: `添加模型 ${model}` }).click();
+    await key.fill("updated-key");
+    const testRequest = page.waitForRequest("**/api/ai-test");
+    await page.getByRole("button", { name: "检测连接" }).click();
+    assert.deepEqual((await testRequest).postDataJSON().connection, {
+      provider: "88api", protocol: "chat-completions", model, apiKey: "updated-key", baseUrl,
+    });
+    await page.getByText("连接正常", { exact: true }).waitFor();
+    await page.getByRole("combobox", { name: "选择文字助手模型" }).click();
+    await page.getByRole("option", { name: model }).click();
+    await page.reload();
+    await page.getByRole("button", { name: `删除模型 ${model}` }).click();
+    await page.getByRole("alertdialog").getByRole("button", { name: "删除模型", exact: true }).click();
+    await page.getByRole("button", { name: `删除模型 ${model}` }).waitFor({ state: "detached" });
+    assert.equal(await key.inputValue(), "updated-key");
+    await page.getByRole("button", { name: /OpenAI \/ 兼容服务/ }).click();
+    assert.equal(await key.inputValue(), "");
+    assert.equal(await page.getByText("88api.net").count(), 0);
+  });
+
   test(`${engine.name()}: discover, assign, persist and remove custom models`, { timeout: 90_000 }, async (t) => {
     const browser = await engine.launch();
     t.after(() => browser.close());

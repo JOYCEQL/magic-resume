@@ -27,15 +27,21 @@ Magic Resume 是一个现代化的在线简历编辑器，让创建专业简历�
 
 <table>
   <tr>
-    <td width="324" align="center" valign="middle">
-      <a href="https://www.rapidproxy.io/?ref=ma">
-        <img src="./images/rapidproxy-banner.jpg" alt="Rapidproxy 全球住宅代理服务，使用 RAPID10 享 9 折" width="300" />
-      </a>
+    <td width="22%" align="center" valign="middle">
+      <a href="https://www.rapidproxy.io/?ref=ma"><img src="./images/rapidproxy-banner.jpg" alt="Rapidproxy 全球住宅代理" width="140" /></a>
     </td>
     <td valign="middle">
-      <p><a href="https://www.rapidproxy.io/?ref=ma"><strong>Rapidproxy</strong></a> · 全球住宅代理网络</p>
-      <p>提供超过 9000 万个住宅 IP，覆盖 195 多个国家和地区，适用于数据采集、自动化和跨地区网络访问。支持 HTTP(S)、SOCKS5、IP 轮换、粘性会话和高并发请求，流量永不过期。</p>
-      <p>使用优惠码 <code>RAPID10</code> 享 <strong>9 折</strong> &nbsp;·&nbsp; <a href="https://www.rapidproxy.io/?ref=ma"><strong>立即体验 Rapidproxy →</strong></a></p>
+      <a href="https://www.rapidproxy.io/?ref=ma"><strong>Rapidproxy</strong></a> · <code>RAPID10</code> 享 <strong>九折</strong><br />
+      9000 万+ 住宅 IP，覆盖 195+ 个国家和地区，流量永不过期。
+    </td>
+  </tr>
+  <tr>
+    <td width="22%" align="center" valign="middle">
+      <a href="https://88api.ai/sign-up?aff=kJBJ"><img src="./images/88api-banner.png" alt="88API Token聚合平台" width="140" /></a>
+    </td>
+    <td valign="middle">
+      <a href="https://88api.ai/sign-up?aff=kJBJ"><strong>88API Token聚合平台</strong></a> · <a href="https://88api.ai/sign-up?aff=kJBJ">注册</a><br />
+      统一接入文本、图像、语音和视频模型，已集成到「AI 服务商」。
     </td>
   </tr>
 </table>

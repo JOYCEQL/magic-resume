@@ -129,10 +129,10 @@ test("PDF capability follows known model families without a manual setting", () 
   assert.equal(modelSupportsPdf("gemini", "gemini-2.5-flash"), true);
 });
 
-test("static providers expose built-in models while OrcaRouter requires live discovery", () => {
+test("static providers expose built-in models while OrcaRouter and 88API require live discovery", () => {
   for (const provider of AI_PROVIDERS) {
     const catalog = BUILTIN_AI_MODELS[provider];
-    if (provider === "orcarouter") {
+    if (provider === "orcarouter" || provider === "88api") {
       assert.deepEqual(catalog, []);
       continue;
     }

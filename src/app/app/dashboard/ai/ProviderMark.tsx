@@ -7,6 +7,7 @@ import qwenIcon from "@lobehub/icons-static-svg/icons/qwen-color.svg?url";
 import { cn } from "@/lib/utils";
 import type { AIProvider } from "@/config/ai-models";
 import OrcaRouterLogo from "@/components/ai/icon/IconOrcaRouter";
+import api88Icon from "@/components/ai/icon/88api.webp";
 
 interface Props {
   provider: AIProvider;
@@ -23,6 +24,9 @@ const PROVIDER_THEMES: Record<
     vector?: boolean;
   }
 > = {
+  "88api": {
+    icon: api88Icon,
+  },
   openai: {
     icon: openaiIcon,
     monochrome: true,
@@ -95,7 +99,8 @@ export function ProviderMark({
           alt=""
           className={cn(
             "object-contain",
-            iconSizeClass,
+            provider === "88api" ? "h-full w-full rounded-[inherit] bg-[#0d0d0d]" : iconSizeClass,
+            provider === "88api" && compact && "h-5 w-5 rounded",
             theme.monochrome && "dark:invert",
           )}
         />

@@ -1,6 +1,7 @@
 import { ORCA_REFERRAL_URL } from "./orcarouter";
 
 export const AI_PROVIDERS = [
+  "88api",
   "orcarouter",
   "openai",
   "gemini",
@@ -72,6 +73,15 @@ interface ProviderDefinition {
 }
 
 export const AI_PROVIDER_DEFINITIONS: Record<AIProvider, ProviderDefinition> = {
+  "88api": {
+    name: "88API",
+    baseUrl: "https://api.88api.net/v1",
+    protocol: "chat-completions",
+    protocols: ["chat-completions"],
+    defaultModel: "",
+    pdfModel: "",
+    keyUrl: "https://88api.ai/sign-up?aff=kJBJ",
+  },
   openai: {
     name: "OpenAI",
     baseUrl: "https://api.openai.com/v1",
@@ -264,6 +274,7 @@ export const BUILTIN_AI_MODELS: Record<AIProvider, readonly BuiltinAIModel[]> =
       },
     ],
     orcarouter: [],
+    "88api": [],
   };
 
 export const builtinModelId = (provider: AIProvider, model: string) =>
@@ -308,7 +319,7 @@ export function modelSupportsPdf(provider: AIProvider, model: string): boolean {
   }
   if (provider === "qwen")
     return /(?:qwen.*(?:vl|omni)|(?:vl|omni).*qwen)/.test(id);
-  if (provider === "openai") {
+  if (provider === "openai" || provider === "88api") {
     return /gpt-4o|gpt-4\.1|gpt-5|(?:^|[-_.])o[134](?:[-_.]|$)|vision|\bvl\b|multimodal/.test(
       id,
     );

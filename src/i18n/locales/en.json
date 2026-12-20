@@ -502,7 +502,12 @@
           "saveAndContinue": "Save and switch",
           "deleteTitle": "Delete “{name}”?",
           "deleteDescription": "This removes the local model configuration. Features using it will need another model. Existing resumes are unaffected.",
+          "api88": {
+            "thanks": "Thanks to 88API Token Aggregator for sponsoring this project!",
+            "description": "Operated by a Hong Kong company, 88API gives developers, creators and AI app users access to text, image, audio and video models through one API. It supports coding, translation, content creation, voiceovers, and image and video generation. You can add and switch models in AI Providers. 88API accepts major international payment methods, issues invoices and offers enterprise-grade reliability."
+          },
           "providers": {
+            "88api": "88API Token Aggregator",
             "openai": "OpenAI / compatible",
             "qwen": "Qwen",
             "doubao": "Doubao",

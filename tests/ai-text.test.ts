@@ -52,6 +52,7 @@ for (const provider of AI_PROVIDERS) {
       const request = new Request("http://localhost/api", { method: "POST", body: JSON.stringify({ connection, content: "简历正文" }) });
       const response = await handleTextRequest(request, task, (async (_url, options) => {
         assert.ok((String(_url) + String(options?.body)).includes("test-model"));
+        if (provider === "88api") assert.equal(String(_url), "https://api.88api.net/v1/chat/completions");
         if (task === "test") {
           const sent = String(options?.body);
           assert.ok(sent.includes("Test this connection."));

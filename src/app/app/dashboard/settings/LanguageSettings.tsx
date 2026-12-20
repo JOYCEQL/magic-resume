@@ -51,18 +51,18 @@ function LanguagePreview({ option }: { option: LanguageOption }) {
       className="flex h-20 overflow-hidden rounded-lg border border-[#e6e4de] bg-[#f7f6f2] dark:border-[#323236] dark:bg-[#161618]"
     >
       {/* Left Type Specimen */}
-      <div className="flex w-[36%] flex-col items-center justify-center border-r border-[#e8e6e0] bg-[#f0efe9] px-2 dark:border-[#2c2c30] dark:bg-[#1e1e21]">
-        <span className="font-serif text-xl font-semibold leading-none tracking-tight text-zinc-800 dark:text-zinc-100">
+      <div className="flex w-[38%] shrink-0 flex-col items-center justify-center border-e border-[#e8e6e0] bg-[#f0efe9] px-1.5 dark:border-[#2c2c30] dark:bg-[#1e1e21]">
+        <span className="font-serif text-lg font-semibold leading-none tracking-tight text-zinc-800 dark:text-zinc-100">
           {option.glyph}
         </span>
-        <span className="mt-1.5 font-mono text-[9px] font-medium tracking-wider text-zinc-500 dark:text-zinc-400">
+        <span className="mt-1.5 whitespace-nowrap font-mono text-[8.5px] font-medium tracking-wider text-zinc-500 dark:text-zinc-400">
           {option.code}
         </span>
       </div>
 
       {/* Right Mini Localized Document */}
-      <div className="flex min-w-0 flex-1 items-start justify-center px-2.5 pt-2.5">
-        <div className="h-full w-full rounded-t-md border border-b-0 border-[#e5e3dc] bg-white px-2.5 pt-2 shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:border-[#38383d] dark:bg-[#242428]">
+      <div className="flex min-w-0 flex-1 items-start justify-center px-2 pt-2">
+        <div className="h-full w-full rounded-t-md border border-b-0 border-[#e5e3dc] bg-white px-2 pt-2 shadow-[0_1px_3px_rgba(0,0,0,0.03)] dark:border-[#38383d] dark:bg-[#242428]">
           <div className="flex items-center justify-between gap-1">
             <span className="truncate font-sans text-[10px] font-semibold leading-none tracking-tight text-zinc-800 dark:text-zinc-200">
               {option.sampleTitle}

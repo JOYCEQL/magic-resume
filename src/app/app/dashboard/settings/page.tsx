@@ -97,10 +97,10 @@ const SettingsPage = () => {
 
       <div className="space-y-5">
         <div className="grid gap-5 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <ThemeSettings />
           </div>
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-6">
             <LanguageSettings />
           </div>
         </div>

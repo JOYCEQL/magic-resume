@@ -41,7 +41,7 @@ Magic Resume is a modern online resume editor that makes creating professional r
     </td>
     <td valign="middle">
       <a href="https://88api.ai/sign-up?aff=kJBJ"><strong>88API Token Aggregator</strong></a> · <a href="https://88api.ai/sign-up?aff=kJBJ">Sign&nbsp;up</a><br />
-      One API for text, image, audio and video models. Available in AI Providers.
+      Thanks to 88API Token Aggregator for sponsoring this project! 88API is a one-stop multi-model API platform operated by a Hong Kong company, mainly serving developers, creators and AI application users. Through a unified interface it connects text, image, audio and video models, covering common workflows such as AI coding, intelligent translation, content creation, voiceover, image generation and video generation. Providers can be freely added and switched in the system, major international payment methods are supported, invoices are available, and enterprise-grade stable service is provided.
     </td>
   </tr>
 </table>

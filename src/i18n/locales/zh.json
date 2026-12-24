@@ -167,6 +167,83 @@
         "yourDevice": "你的设备，你的空间",
         "localTitle": "保存在本地",
         "localCaption": "随时编辑，自主备份"
+      },
+      "studio": {
+        "stickyNote": "免费 · 本地保存",
+        "proofs": [
+          "11,700+ GitHub Stars",
+          "100% 免费开源",
+          "无需注册登录",
+          "数据仅存本地"
+        ],
+        "bento": {
+          "wysiwygTitle": "实时所见即所得",
+          "wysiwygDesc": "左侧专注写内容，右侧毫秒级同步渲染 A4 印刷级效果。",
+          "styleTitle": "版式与配色定制",
+          "styleDesc": "主题色、字体、行距与模块顺序自由微调，一秒切换不同气质。",
+          "editorCol": "基本信息",
+          "previewCol": "A4 实时预览",
+          "fieldName": "姓名",
+          "fieldRole": "职位",
+          "sampleName": "宋哈娜",
+          "sampleRole": "高级前端工程师",
+          "sampleSkill": "React · TypeScript · 架构设计",
+          "themeLabel": "主题配色",
+          "fontLabel": "字体",
+          "fontValue": "思源宋体",
+          "lineHeightLabel": "行高",
+          "keepAction": "保留原句",
+          "applyAction": "采纳修改",
+          "localBadge": "仅存本地 · 零云端上传"
+        },
+        "manifesto": {
+          "quote": "“还在凌晨两点，和 Word 排版较劲吗？”",
+          "subtitle": "告别错位、页边距崩坏和臃肿模板。打开魔方简历，直接把精力还给你的职业故事。",
+          "cta": "立即进入工作台"
+        },
+        "workflow": {
+          "title": "把时间，留给经历本身",
+          "subtitle": "从写下第一段经历，到切换主题色并导出高清 PDF，每一步都干脆顺手。",
+          "c1Title": "表达，恰如其分",
+          "c1Body": "内置 AI 润色与语法检查，帮你把平铺直叙的工作记录提炼为重点清晰、量化有力的简历语言，同时保留你真实的表达风格。",
+          "c1Cta": "体验 AI 润色",
+          "c2Title": "版式，随心切换",
+          "c2Body": "点选下方色块或排版密度，亲手感受魔方简历的实时微调能力。无需手动拖对齐，每一页始终保持出版级网格比例。",
+          "c2Cta": "进入编辑器",
+          "c2Name": "宋哈娜",
+          "c2Role": "高级前端工程师",
+          "c2Sec": "工作经历",
+          "c2Company": "字节跳动 · 2021 — 2024",
+          "c2Bullet1": "主导核心前端架构升级，将首屏加载时间缩短 50%。",
+          "c2Bullet2": "设计并落地跨团队组件库，代码复用率提升至 70%。",
+          "densityBalanced": "舒展",
+          "densityCompact": "紧凑",
+          "ariaAccent": "选择简历主题色",
+          "ariaDensity": "切换排版密度",
+          "c3Title": "导入与备份，始终归你",
+          "c3Body": "支持从现有 PDF、Markdown 或 JSON 一键导入解析，数据默认保存在当前浏览器，并可绑定本机文件夹自动备份。",
+          "c3TabImport": "多源导入",
+          "c3ImportPdf": "AI 视觉解析",
+          "c3ImportMd": "文本自动归类",
+          "c3ImportJson": "无缝迁移恢复",
+          "c3Cta": "免费开始制作"
+        },
+        "templateMeta": {
+          "classic": "经典单栏 · ATS 友好",
+          "minimalist": "极简留白 · 清爽干练",
+          "editorial": "杂志画报 · 视觉焦点",
+          "swiss": "瑞士网格 · 精密秩序"
+        },
+        "footerCols": {
+          "product": "产品",
+          "templates": "模板库",
+          "open": "开源社区",
+          "lang": "语言",
+          "editor": "简历工作台",
+          "workflow": "功能工作流",
+          "allTpl": "全部模板",
+          "offerin": "AI 面试助手"
+        }
       }
     }
   },

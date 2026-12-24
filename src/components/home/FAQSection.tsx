@@ -9,21 +9,29 @@ import {
 export default function FAQSection() {
   const t = useTranslations("home.faq");
   const items = t.raw("items") as { question: string; answer: string }[];
+
   return (
     <section
-      className="landing-faq landing-shell landing-section"
+      className="landing-faq landing-section"
       id="faq"
       aria-labelledby="faq-title"
     >
-      <h2 id="faq-title">{t("title")}</h2>
-      <Accordion type="single" collapsible>
-        {items.map((item, index) => (
-          <AccordionItem key={item.question} value={`faq-${index}`}>
-            <AccordionTrigger>{item.question}</AccordionTrigger>
-            <AccordionContent>{item.answer}</AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+      <div className="landing-shell landing-faq-layout">
+        <div className="landing-faq-aside">
+          <h2 id="faq-title">{t("title")}</h2>
+        </div>
+
+        <div className="landing-faq-list">
+          <Accordion type="single" collapsible>
+            {items.map((item, index) => (
+              <AccordionItem key={item.question} value={`faq-${index}`}>
+                <AccordionTrigger>{item.question}</AccordionTrigger>
+                <AccordionContent>{item.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </div>
     </section>
   );
 }

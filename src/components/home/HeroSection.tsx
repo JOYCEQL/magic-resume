@@ -1,67 +1,99 @@
 import { useTranslations } from "@/i18n/compat/client";
+import { useGitHubStars } from "@/hooks/useGitHubStars";
 import Link from "@/lib/link";
-import GoDashboard from "./GoDashboard";
 import editor640 from "@/assets/landing/editor-640.webp";
 import editor1280 from "@/assets/landing/editor-1280.webp";
 import editor2560 from "@/assets/landing/editor-2560.webp";
-import unfold768 from "@/assets/landing/unfold-768.webp";
-import unfold1536 from "@/assets/landing/unfold-1536.webp";
-
-const heroArtSrcSet = `${unfold768} 768w, ${unfold1536} 1536w`;
-const heroArtSizes = "(max-width: 767px) 100vw, (max-width: 1100px) 65vw, 844px";
 
 export default function HeroSection() {
   const t = useTranslations("home.redesign");
+  const studio = useTranslations("home.redesign.studio");
   const hero = useTranslations("home.hero");
+  const liveStars = useGitHubStars(true);
+  const rawProofs = studio.raw("proofs") as string[];
+  const proofs = rawProofs.map((item, idx) =>
+    idx === 0 && typeof liveStars === "number"
+      ? item.replace(/11,700\+/, liveStars.toLocaleString("en-US"))
+      : item
+  );
+
   return (
-    <section className="landing-hero" aria-labelledby="hero-title">
-      <div className="landing-shell landing-hero-layout">
-        <div className="landing-hero-art" aria-hidden="true">
+    <>
+      <section className="landing-hero" aria-labelledby="hero-title">
+        {/* Full-bleed Sunlit Architectural Studio Photograph */}
+        <div className="hero-photo-backdrop" aria-hidden="true">
           <img
-            src={unfold1536}
-            srcSet={heroArtSrcSet}
-            sizes={heroArtSizes}
+            src="/landing/studio-hero-desk.webp"
             alt=""
-            width={1536}
-            height={1024}
+            width={1344}
+            height={756}
+            loading="eager"
             {...{ fetchpriority: "high" }}
           />
         </div>
-        <div className="landing-hero-copy">
-          <h1 id="hero-title">{hero("title")}</h1>
-          <p>{hero("subtitle")}</p>
-          <div className="landing-actions">
-            <Link href="/app/dashboard/resumes" className="landing-button">
+        <div className="hero-grid-overlay" aria-hidden="true" />
+
+        <div className="landing-shell hero-top-copy">
+          <h1 id="hero-title" className="landing-hero-title">
+            {hero("title")}
+          </h1>
+          <p className="landing-hero-subtitle">{hero("subtitle")}</p>
+          <div className="hero-cta-row">
+            <Link
+              href="/app/dashboard/resumes"
+              className="landing-button landing-button-dark"
+            >
               {hero("cta")}
             </Link>
-            <GoDashboard type="templates">
-              <button
-                type="submit"
-                className="landing-button landing-button-secondary"
-              >
-                {hero("secondary")}
-              </button>
-            </GoDashboard>
+            <a
+              href="#templates"
+              className="landing-button landing-button-white"
+            >
+              {hero("secondary")}
+            </a>
           </div>
         </div>
+
+        {/* Real Magic Resume Workspace Resting Cleanly on the Photographed Studio Desk */}
+        <div className="hero-desk-stage">
+          <div className="hero-display-shell">
+            <Link
+              href="/app/dashboard/resumes"
+              className="hero-sticky-note"
+              aria-label={studio("stickyNote")}
+            >
+              <span>{studio("stickyNote")}</span>
+            </Link>
+
+            <Link
+              href="/app/dashboard/resumes"
+              className="hero-display-frame"
+              aria-label={hero("cta")}
+            >
+              <img
+                src={editor1280}
+                srcSet={`${editor640} 640w, ${editor1280} 1280w, ${editor2560} 2560w`}
+                sizes="(max-width: 767px) calc(100vw - 32px), (max-width: 1200px) 74vw, 820px"
+                alt={t("hero.editorAlt")}
+                width={3976}
+                height={2028}
+                loading="eager"
+              />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Monochrome Studio Proof Strip grounding the desk edge */}
+      <div className="studio-proof-strip">
+        <div className="landing-shell studio-proof-inner">
+          {proofs.map((item) => (
+            <span className="studio-proof-item" key={item}>
+              {item}
+            </span>
+          ))}
+        </div>
       </div>
-      <a
-        href="/app/dashboard/resumes"
-        className="landing-hero-screenshot landing-shell"
-        aria-label={hero("cta")}
-      >
-        <img
-          src={editor1280}
-          srcSet={`${editor640} 640w, ${editor1280} 1280w, ${editor2560} 2560w`}
-          sizes="(max-width: 767px) calc(100vw - 38px), (max-width: 1100px) calc(100vw - 56px), (max-width: 1360px) calc(100vw - 88px), 1272px"
-          alt={t("hero.editorAlt")}
-          width={3976}
-          height={2028}
-          // Above the fold on desktop: lazy loading + async decoding painted an
-          // empty frame first, which showed up as a flash on every refresh.
-          loading="eager"
-        />
-      </a>
-    </section>
+    </>
   );
 }

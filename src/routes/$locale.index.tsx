@@ -52,6 +52,16 @@ export const Route = createFileRoute("/$locale/")({
         { name: "twitter:image", content: `${SEO_BASE_URL}/web-shot.png` },
       ],
       links: [
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        {
+          rel: "preconnect",
+          href: "https://fonts.gstatic.com",
+          crossOrigin: "anonymous",
+        },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,400&family=Noto+Serif+SC:wght@400;500;600&display=swap",
+        },
         { rel: "canonical", href: seo.canonical },
         ...locales.map((item) => ({
           rel: "alternate",

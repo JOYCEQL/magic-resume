@@ -9,13 +9,18 @@ import {
 } from "@/components/ui/dialog";
 import Link from "@/lib/link";
 
-const templates = ["classic", "minimalist", "editorial", "swiss"] as const;
-type Template = (typeof templates)[number];
+const TEMPLATES = ["classic", "minimalist", "editorial", "swiss"] as const;
+type TemplateId = (typeof TEMPLATES)[number];
+
 export default function TemplateShowcase() {
   const locale = useLocale();
   const t = useTranslations("home.redesign");
-  const [selected, setSelected] = useState<Template>("editorial");
+  const meta = useTranslations("home.redesign.studio.templateMeta");
+  const [selected, setSelected] = useState<TemplateId>("editorial");
   const [preview, setPreview] = useState(false);
+
+  const assetLocale = locale === "zh" ? "zh" : "en";
+
   return (
     <section
       className="landing-templates landing-section"
@@ -26,47 +31,58 @@ export default function TemplateShowcase() {
         <div className="landing-section-heading">
           <h2 id="templates-title">{t("templates.title")}</h2>
           <p>{t("templates.description")}</p>
+          <div className="landing-templates-cta">
+            <Link
+              href="/app/dashboard/templates"
+              className="landing-button landing-button-white"
+            >
+              <span>{t("templates.all")}</span>
+              <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
+
+        {/* Programa Double-Framed Craft Cards (outer #fcfbf9 + inner 1px dashed #eeece6 spec-sheet border) */}
         <div className="landing-template-grid">
-          {templates.map((name) => (
+          {TEMPLATES.map((id) => (
             <button
-              key={name}
+              key={id}
               type="button"
               className="landing-template-card"
               onClick={() => {
-                setSelected(name);
+                setSelected(id);
                 setPreview(true);
               }}
               aria-haspopup="dialog"
               aria-label={t("templates.preview", {
-                name: t(`templates.${name}`),
+                name: t(`templates.${id}`),
               })}
             >
-              <span className="landing-template-mount">
-                <img
-                  src={`/landing/${locale}-${name}.webp`}
-                  alt={t("templates.alt", { name: t(`templates.${name}`) })}
-                  width={800}
-                  height={1132}
-                  loading="lazy"
-                />
-                <span className="landing-template-expand" aria-hidden="true">
-                  <Expand size={16} />
+              <span className="landing-template-inner">
+                <span className="landing-template-mount">
+                  <img
+                    src={`/landing/${assetLocale}-${id}.webp`}
+                    alt={t("templates.alt", { name: t(`templates.${id}`) })}
+                    width={800}
+                    height={1132}
+                    loading="lazy"
+                  />
                 </span>
-              </span>
-              <span className="landing-template-caption">
-                {t(`templates.${name}`)}
+                <span className="landing-template-foot">
+                  <span className="landing-template-meta">
+                    <span className="landing-template-name">
+                      {t(`templates.${id}`)}
+                    </span>
+                    <span className="landing-template-sub">{meta(id)}</span>
+                  </span>
+                  <Expand size={14} strokeWidth={1.6} className="landing-template-icon" aria-hidden="true" />
+                </span>
               </span>
             </button>
           ))}
         </div>
-        <div className="landing-template-actions">
-          <Link href="/app/dashboard/templates" className="landing-button landing-button-secondary">
-            {t("templates.all")}
-            <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
-        </div>
       </div>
+
       <Dialog open={preview} onOpenChange={setPreview}>
         <DialogContent className="max-h-[90dvh] max-w-[560px] overflow-y-auto">
           <DialogTitle>{t(`templates.${selected}`)}</DialogTitle>
@@ -74,18 +90,18 @@ export default function TemplateShowcase() {
             {t("templates.previewDescription")}
           </DialogDescription>
           <img
-            src={`/landing/${locale}-${selected}.webp`}
+            src={`/landing/${assetLocale}-${selected}.webp`}
             alt={t("templates.alt", { name: t(`templates.${selected}`) })}
             width={800}
             height={1132}
-            className="w-full"
+            className="w-full rounded-[8px] border border-[#eeece6]"
           />
           <Link
             href="/app/dashboard/templates"
-            className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground"
+            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-[6px] bg-[#fdffa2] px-5 text-sm font-medium text-[#1a1916] shadow-[0_1px_2px_rgba(0,0,0,0.2),0_0_0_1px_rgba(229,225,146,0.85)] transition-colors hover:bg-[#f4f686]"
           >
             {t("templates.all")}
-            <ArrowUpRight size={16} />
+            <ArrowUpRight size={15} />
           </Link>
         </DialogContent>
       </Dialog>

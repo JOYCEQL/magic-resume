@@ -30,7 +30,7 @@ function AtomGitLink() {
       className="landing-icon-button"
       title="AtomGit"
     >
-      <img src={atomGitIcon} width={20} height={20} alt="AtomGit" />
+      <img src={atomGitIcon} width={18} height={18} alt="AtomGit" />
     </a>
   );
 }
@@ -39,6 +39,17 @@ export default function LandingHeader() {
   const { locale, switchLocale } = useLocaleSwitch();
   const t = useTranslations("home.redesign");
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   useEffect(() => {
     if (!open) return;
     const close = (event: KeyboardEvent) => {
@@ -47,8 +58,9 @@ export default function LandingHeader() {
     document.addEventListener("keydown", close);
     return () => document.removeEventListener("keydown", close);
   }, [open]);
+
   return (
-    <header className="landing-header">
+    <header className={`landing-header${scrolled ? " is-scrolled" : ""}`}>
       <a className="landing-skip" href="#main-content">
         {t("nav.skip")}
       </a>
@@ -58,9 +70,14 @@ export default function LandingHeader() {
           className="landing-brand"
           aria-label={t("nav.home")}
         >
-          <Logo size={40} className="landing-brand-logo" />
-          <span>{locale === "zh" ? "魔方简历" : "Magic Resume"}</span>
+          <span className="landing-brand-mark">
+            <Logo size={24} className="landing-brand-logo" />
+          </span>
+          <span className="landing-brand-text">
+            {locale === "zh" ? "魔方简历" : "Magic Resume"}
+          </span>
         </Link>
+
         <div className="landing-header-actions">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -72,7 +89,7 @@ export default function LandingHeader() {
                 {LANDING_LOCALES.find((item) => item.code === locale)?.short ?? "中"}
               </button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="min-w-[128px]">
+            <DropdownMenuContent align="end" className="min-w-[136px]">
               {LANDING_LOCALES.map((item) => (
                 <DropdownMenuItem
                   key={item.code}
@@ -90,37 +107,43 @@ export default function LandingHeader() {
               ))}
             </DropdownMenuContent>
           </DropdownMenu>
+
           {locale === "zh" && (
             <div className="landing-header-github">
               <Link
                 href="/zh/offerin"
                 target="_blank"
                 rel="noopener"
-                className="landing-github-button cursor-pointer px-3 gap-1"
+                className="landing-github-button cursor-pointer gap-1"
                 title="AI 面试助手"
               >
                 <span>AI 面试助手</span>
-                <ArrowUpRight size={13} className="text-muted-foreground/60 -mr-0.5" />
+                <ArrowUpRight size={13} className="opacity-60" />
               </Link>
             </div>
           )}
+
           <ContactPopover
             renderWrapper={(popover) => (
               <div className="landing-header-github">{popover}</div>
             )}
           />
+
           <div className="landing-header-github">
             <LandingGitHubStars />
           </div>
+
           <div className="landing-header-github">
             <AtomGitLink />
           </div>
+
           <Link
             href="/app/dashboard/resumes"
-            className="landing-button landing-nav-cta"
+            className="landing-button landing-button-mint landing-nav-cta"
           >
             {t("start")}
           </Link>
+
           <button
             type="button"
             className="landing-icon-button landing-menu-toggle"
@@ -129,10 +152,11 @@ export default function LandingHeader() {
             aria-label={open ? t("nav.close") : t("nav.menu")}
             onClick={() => setOpen(!open)}
           >
-            {open ? <X size={22} /> : <Menu size={22} />}
+            {open ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
+
       {open && (
         <nav
           className="landing-mobile-nav"
@@ -148,15 +172,23 @@ export default function LandingHeader() {
               onClick={() => setOpen(false)}
             >
               <span>AI 面试助手</span>
-              <ArrowUpRight size={14} className="text-muted-foreground/60" />
+              <ArrowUpRight size={14} className="opacity-60" />
             </Link>
           )}
-          <ContactPopover />
-          <LandingGitHubStars />
-          <AtomGitLink />
-          <Link href="/app/dashboard/resumes" className="landing-button">
-            {t("start")}
-            <ArrowUpRight size={16} />
+
+          <div className="landing-mobile-utilities">
+            <ContactPopover />
+            <LandingGitHubStars />
+            <AtomGitLink />
+          </div>
+
+          <Link
+            href="/app/dashboard/resumes"
+            className="landing-button landing-button-mint"
+            onClick={() => setOpen(false)}
+          >
+            <span>{t("start")}</span>
+            <ArrowUpRight size={15} />
           </Link>
         </nav>
       )}

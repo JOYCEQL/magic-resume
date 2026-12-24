@@ -166,6 +166,83 @@
         "yourDevice": "Your device. Your space.",
         "localTitle": "Stored locally",
         "localCaption": "Keep editing. Back up anytime."
+      },
+      "studio": {
+        "stickyNote": "Free & local :)",
+        "proofs": [
+          "11,700+ GitHub Stars",
+          "100% Free & Open Source",
+          "Zero Sign-Up Required",
+          "Local-First Privacy"
+        ],
+        "bento": {
+          "wysiwygTitle": "Real-time WYSIWYG",
+          "wysiwygDesc": "Edit structured fields on the left while your print-ready A4 resume updates live.",
+          "styleTitle": "Typography & color control",
+          "styleDesc": "Fine-tune accent colors, line height, margins, and section order without breaking alignment.",
+          "editorCol": "Profile",
+          "previewCol": "A4 Preview",
+          "fieldName": "Name",
+          "fieldRole": "Role",
+          "sampleName": "Hannah Song",
+          "sampleRole": "Senior Frontend Engineer",
+          "sampleSkill": "React · TypeScript · Design Systems",
+          "themeLabel": "Accent color",
+          "fontLabel": "Typeface",
+          "fontValue": "Newsreader",
+          "lineHeightLabel": "Leading",
+          "keepAction": "Keep",
+          "applyAction": "Apply",
+          "localBadge": "On-device · Zero cloud upload"
+        },
+        "manifesto": {
+          "quote": "“Still fighting Word margins at two in the morning?”",
+          "subtitle": "Leave broken tabs and clunky templates behind. Step into Magic Resume to let your experience speak clearly.",
+          "cta": "Open the studio"
+        },
+        "workflow": {
+          "title": "More time for your story",
+          "subtitle": "From your first rough bullet point to final PDF delivery, every control stays quiet until you need it.",
+          "c1Title": "Writing, refined.",
+          "c1Body": "Built-in AI enhancement and proofreading sharpen vague job notes into clear, outcome-driven phrasing while keeping your own voice.",
+          "c1Cta": "Try AI writing",
+          "c2Title": "Formatting, effortless.",
+          "c2Body": "Click a swatch or spacing density below to feel live resume styling. Margins, rhythm, and hierarchy stay locked automatically.",
+          "c2Cta": "Open the editor",
+          "c2Name": "Hannah Song",
+          "c2Role": "Senior Frontend Engineer",
+          "c2Sec": "Experience",
+          "c2Company": "ByteDance · 2021 – 2024",
+          "c2Bullet1": "Led core frontend architecture redesign, cutting first-screen load time by 50%.",
+          "c2Bullet2": "Built a shared design-system component library, lifting code reuse to 70%.",
+          "densityBalanced": "Balanced",
+          "densityCompact": "Compact",
+          "ariaAccent": "Choose resume accent color",
+          "ariaDensity": "Switch layout density",
+          "c3Title": "Import & privacy, by default.",
+          "c3Body": "Bring in existing PDF, Markdown, or JSON resumes in seconds. Everything stays in your browser with optional local folder backup.",
+          "c3TabImport": "Smart import",
+          "c3ImportPdf": "AI vision extraction",
+          "c3ImportMd": "Structured parsing",
+          "c3ImportJson": "Instant restore",
+          "c3Cta": "Start for free"
+        },
+        "templateMeta": {
+          "classic": "Classic · ATS-ready",
+          "minimalist": "Minimal · Quiet clarity",
+          "editorial": "Editorial · Expressive",
+          "swiss": "Swiss · Precision grid"
+        },
+        "footerCols": {
+          "product": "Product",
+          "templates": "Templates",
+          "open": "Open Source",
+          "lang": "Languages",
+          "editor": "Resume Studio",
+          "workflow": "Workflow",
+          "allTpl": "All Templates",
+          "offerin": "OfferIn AI"
+        }
       }
     }
   },

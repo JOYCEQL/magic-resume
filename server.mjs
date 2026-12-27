@@ -1,8 +1,21 @@
 import { createServer } from "node:http";
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { extname, normalize, resolve } from "node:path";
-import { Readable } from "node:stream";
+import { Readable, pipeline } from "node:stream";
+import { createBrotliCompress, createGzip, constants as zlibConstants } from "node:zlib";
 import serverEntry from "./dist/server/server.js";
+
+const COMPRESSIBLE_EXTENSIONS = new Set([
+  ".css",
+  ".html",
+  ".js",
+  ".json",
+  ".map",
+  ".mjs",
+  ".svg",
+  ".txt",
+  ".xml",
+]);
 
 const clientDir = resolve(process.cwd(), "dist/client");
 const port = Number(process.env.PORT || 3000);
@@ -59,7 +72,7 @@ function resolveStaticFile(pathname) {
 
 function tryServeStatic(req, res, url) {
   if (req.method !== "GET" && req.method !== "HEAD") return false;
-  const landing = /^\/(zh|en)(\/|\.html)?$/.exec(url.pathname);
+  const landing = /^\/(zh|en|ar)(\/|\.html)?$/.exec(url.pathname);
   const landingFile = landing ? resolveStaticFile(`/${landing[1]}.html`) : null;
   if (landingFile && landing[2]) {
     res.statusCode = landing[2] === ".html" ? 301 : 307;
@@ -87,12 +100,44 @@ function tryServeStatic(req, res, url) {
     res.setHeader("Access-Control-Allow-Origin", "*");
   }
 
+  const ext = extname(filePath).toLowerCase();
+  const acceptEncoding = String(req.headers["accept-encoding"] || "");
+  const encoding = COMPRESSIBLE_EXTENSIONS.has(ext)
+    ? (/\bbr\b/i.test(acceptEncoding) ? "br" : /\bgzip\b/i.test(acceptEncoding) ? "gzip" : null)
+    : null;
+
+  if (encoding) {
+    res.setHeader("Content-Encoding", encoding);
+    res.setHeader("Vary", "Accept-Encoding");
+  }
+
   if (req.method === "HEAD") {
     res.end();
     return true;
   }
 
-  createReadStream(filePath).pipe(res);
+  const stream = createReadStream(filePath);
+  const onPipelineError = (error) => {
+    if (error && error.code !== "ERR_STREAM_PREMATURE_CLOSE") {
+      console.error("Static stream error:", error);
+    }
+    if (!res.destroyed) res.destroy();
+  };
+
+  if (encoding === "br") {
+    pipeline(
+      stream,
+      createBrotliCompress({
+        params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 4 },
+      }),
+      res,
+      onPipelineError
+    );
+  } else if (encoding === "gzip") {
+    pipeline(stream, createGzip({ level: 6 }), res, onPipelineError);
+  } else {
+    pipeline(stream, res, onPipelineError);
+  }
   return true;
 }
 

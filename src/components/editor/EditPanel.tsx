@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { useResumeStore } from "@/store/useResumeStore";
 import { cn } from "@/lib/utils";
 import BasicPanel from "./basic/BasicPanel";
-import { preloadRichTextEditor } from "./Field";
+import { preloadDateInputs, preloadRichTextEditor } from "./Field";
 import {
   Tooltip,
   TooltipContent,
@@ -35,14 +35,17 @@ export function preloadEditorPanel(sectionId?: string | null) {
   switch (sectionId) {
     case "projects":
       void import("./project/ProjectPanel");
+      void preloadDateInputs();
       void preloadRichTextEditor();
       break;
     case "education":
       void import("./education/EducationPanel");
+      void preloadDateInputs();
       void preloadRichTextEditor();
       break;
     case "experience":
       void import("./experience/ExperiencePanel");
+      void preloadDateInputs();
       void preloadRichTextEditor();
       break;
     case "skills":
@@ -55,7 +58,7 @@ export function preloadEditorPanel(sectionId?: string | null) {
       break;
     case "publications":
       void import("./publications/PublicationsPanel");
-      void preloadRichTextEditor();
+      void preloadDateInputs();
       break;
     case "certificates":
       void import("./certificates/CertificatesPanel");

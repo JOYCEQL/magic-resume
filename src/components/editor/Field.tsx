@@ -4,17 +4,94 @@ import { useTranslations } from "@/i18n/compat/client";
 
 import { cn } from "@/lib/utils";
 import { Switch } from "@/components/ui/switch";
+import { Button } from "@/components/ui/button";
 import { useAIConfiguration } from "@/hooks/useAIConfiguration";
-import { UnifiedDateInput } from "../ui/unified-date-input";
-import { UnifiedDateRangeInput } from "../ui/unified-date-range-input";
 import { loadRichTextEditor } from "@/lib/loadRichTextEditor";
+import { RichEditorSkeleton } from "@/components/skeletons/WorkbenchSkeleton";
 
-const RichTextEditor = React.lazy(loadRichTextEditor);
+const loadUnifiedDateInput = () =>
+  import("../ui/unified-date-input").then((mod) => ({
+    default: mod.UnifiedDateInput,
+  }));
+const loadUnifiedDateRangeInput = () =>
+  import("../ui/unified-date-range-input").then((mod) => ({
+    default: mod.UnifiedDateRangeInput,
+  }));
+
+const UnifiedDateInput = React.lazy(loadUnifiedDateInput);
+const UnifiedDateRangeInput = React.lazy(loadUnifiedDateRangeInput);
 const AIPolishDialog = React.lazy(
   () => import("../shared/ai/AIPolishDialog")
 );
 
+export function preloadDateInputs() {
+  void loadUnifiedDateInput().catch(() => {});
+  void loadUnifiedDateRangeInput().catch(() => {});
+}
+
 export { preloadRichTextEditor } from "@/lib/loadRichTextEditor";
+
+// Encapsulate React.lazy + ErrorBoundary so retrying creates a brand-new lazy
+// wrapper (React permanently caches a rejected React.lazy instance).
+class RichEditorSlot extends React.Component<
+  {
+    fallbackMessage: string;
+    retryLabel: string;
+    content: string;
+    onChange: (value: string) => void;
+    placeholder?: string;
+    onPolish: () => void;
+  },
+  {
+    hasError: boolean;
+    Editor: React.LazyExoticComponent<
+      Awaited<ReturnType<typeof loadRichTextEditor>>["default"]
+    >;
+  }
+> {
+  state = {
+    hasError: false,
+    Editor: React.lazy(loadRichTextEditor),
+  };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  handleRetry = () => {
+    // Browsers cache rejected static ESM dynamic imports in the module map for the
+    // lifetime of the document, so a full reload is required to re-fetch the chunk.
+    window.location.reload();
+  };
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div
+          role="alert"
+          className="min-h-[160px] rounded-lg border border-border bg-card/50 p-4 flex flex-col items-center justify-center gap-3 text-center text-sm text-muted-foreground"
+        >
+          <p>{this.props.fallbackMessage}</p>
+          <Button type="button" variant="outline" size="sm" onClick={this.handleRetry}>
+            {this.props.retryLabel}
+          </Button>
+        </div>
+      );
+    }
+
+    const { Editor } = this.state;
+    return (
+      <React.Suspense fallback={<RichEditorSkeleton />}>
+        <Editor
+          content={this.props.content}
+          onChange={this.props.onChange}
+          placeholder={this.props.placeholder}
+          onPolish={this.props.onPolish}
+        />
+      </React.Suspense>
+    );
+  }
+}
 
 interface FieldProps {
   label?: string;
@@ -40,6 +117,12 @@ const Field = ({
   const [showPolishDialog, setShowPolishDialog] = useState(false);
   const { checkConfiguration } = useAIConfiguration();
   const t = useTranslations();
+
+  const handlePolish = useCallback(() => {
+    if (checkConfiguration()) {
+      setShowPolishDialog(true);
+    }
+  }, [checkConfiguration]);
 
   const isPresentValue = useMemo(() => {
     return (
@@ -95,13 +178,17 @@ const Field = ({
     return (
       <div className="block">
         {renderLabel()}
-        <UnifiedDateInput
-          value={value}
-          onChange={onChange}
-          placeholder={placeholder}
-          isRequired={required}
-          className={className}
-        />
+        <React.Suspense
+          fallback={<div className="skeleton-shimmer h-9 w-full rounded-md bg-secondary/70" />}
+        >
+          <UnifiedDateInput
+            value={value}
+            onChange={onChange}
+            placeholder={placeholder}
+            isRequired={required}
+            className={className}
+          />
+        </React.Suspense>
       </div>
     );
   }
@@ -110,12 +197,16 @@ const Field = ({
     return (
       <div className="block">
         {renderLabel()}
-        <UnifiedDateRangeInput
-          value={value}
-          onChange={onChange}
-          placeholder={placeholder}
-          className={className}
-        />
+        <React.Suspense
+          fallback={<div className="skeleton-shimmer h-9 w-full rounded-md bg-secondary/70" />}
+        >
+          <UnifiedDateRangeInput
+            value={value}
+            onChange={onChange}
+            placeholder={placeholder}
+            className={className}
+          />
+        </React.Suspense>
       </div>
     );
   }
@@ -138,31 +229,19 @@ const Field = ({
     );
   }
 
-  const handlePolish = useCallback(() => {
-    if (checkConfiguration()) {
-      setShowPolishDialog(true);
-    }
-  }, [checkConfiguration]);
-
   if (type === "editor") {
     return (
       <motion.div className="block">
         {renderLabel()}
         <div className="mt-1.5">
-          <React.Suspense
-            fallback={
-              <div role="status" className="min-h-[160px] rounded-lg border border-border bg-card/50 flex items-center justify-center text-sm text-muted-foreground">
-                {t("common.editorLoading")}
-              </div>
-            }
-          >
-            <RichTextEditor
-              content={value || ""}
-              onChange={onChange}
-              placeholder={placeholder}
-              onPolish={handlePolish}
-            />
-          </React.Suspense>
+          <RichEditorSlot
+            fallbackMessage={t("common.editorLoadFailed")}
+            retryLabel={t("common.reloadEditor")}
+            content={value || ""}
+            onChange={onChange}
+            placeholder={placeholder}
+            onPolish={handlePolish}
+          />
         </div>
 
         {showPolishDialog && (

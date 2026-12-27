@@ -7,8 +7,13 @@ import { SidePanel } from "@/components/editor/SidePanel";
 import { EditPanel } from "@/components/editor/EditPanel";
 import PreviewPanel from "@/components/preview";
 import PreviewDock from "@/components/preview/PreviewDock";
-import { MobileWorkbench } from "@/components/mobile/MobileWorkbench";
 import { PanelResizeHandle } from "react-resizable-panels";
+
+const LazyMobileWorkbench = React.lazy(() =>
+  import("@/components/mobile/MobileWorkbench").then((mod) => ({
+    default: mod.MobileWorkbench,
+  }))
+);
 import {
   ResizableHandle,
   ResizablePanel,
@@ -484,7 +489,9 @@ export default function Home() {
       ) : (
         /* 移动端布局 */
         <div className="min-h-0 flex-1 md:hidden">
-          <MobileWorkbench />
+          <React.Suspense fallback={<div className="h-full w-full bg-background" />}>
+            <LazyMobileWorkbench />
+          </React.Suspense>
         </div>
       )}
     </main>

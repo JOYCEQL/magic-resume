@@ -22,6 +22,8 @@ import ResumeTemplateComponent from "@/components/templates";
 import { DEFAULT_TEMPLATES } from "@/config";
 import { cn } from "@/lib/utils";
 import { normalizeFontFamily, preloadFontFamily } from "@/utils/fonts";
+import { preloadTemplateComponent } from "@/components/templates/loader";
+import { ResumePaperSkeleton } from "@/components/skeletons/WorkbenchSkeleton";
 import { Edit2, Copy, Trash2 } from "lucide-react";
 
 interface ResumeCardItemProps {
@@ -89,7 +91,9 @@ export const ResumeCardItem = React.memo(({
         return () => observer.disconnect();
     }, []);
 
-    const warmFont = () => {
+    const warmWorkbench = () => {
+        void import("@/app/app/workbench/[id]/page").catch(() => {});
+        void preloadTemplateComponent(activeTemplate.layout).catch(() => {});
         void preloadFontFamily(resume.globalSettings?.fontFamily).catch(error => {
             console.warn("Failed to preload resume font:", error);
         });
@@ -101,8 +105,8 @@ export const ResumeCardItem = React.memo(({
     return (
         <motion.div
             data-resume-id={id}
-            onPointerEnter={warmFont}
-            onFocusCapture={warmFont}
+            onPointerEnter={warmWorkbench}
+            onFocusCapture={warmWorkbench}
             initial={shouldAnimateEntry ? { opacity: 0, y: 16 } : false}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -16 }}
@@ -129,6 +133,7 @@ export const ResumeCardItem = React.memo(({
                 >
                     <div className="absolute inset-0 pb-6 flex items-center justify-center pointer-events-none transition-transform duration-300 group-hover:scale-[1.02] overflow-hidden" ref={containerRef}>
                         <div className="w-full h-full relative origin-top bg-white">
+                            {!previewReady && <ResumePaperSkeleton className="absolute inset-0 p-[7%]" />}
                             <div
                                 className="resume-preview absolute top-0 left-0 bg-white"
                                 style={{

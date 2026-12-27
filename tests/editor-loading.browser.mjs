@@ -47,13 +47,16 @@ for (const [engine, mobile] of [[chromium, false], [chromium, true], [webkit, tr
     });
     try {
       await page.goto(`${baseURL}/app/workbench/${id}`, { waitUntil: "domcontentloaded" });
+      // Workbench shell renders immediately without blocking on the rich text editor chunk.
+      const heading = page.locator("#input-item h3");
+      await heading.waitFor();
+      await heading.click();
       await requested;
-      await page.getByRole("status").filter({ hasText: "正在准备编辑器" }).waitFor();
-      assert.equal(await page.locator("#input-item").count(), 0, "do not present unusable editing controls");
+      await page.locator("#input-item [role=\"status\"]").waitFor();
     } finally { release(); }
     const heading = page.locator("#input-item h3");
-    await heading.click();
     const editor = page.locator('#input-item .tiptap[contenteditable="true"]');
+    await editor.waitFor();
     await editor.click();
     await page.keyboard.insertText("中文详细描述");
     await page.keyboard.type(" input works");
@@ -100,11 +103,13 @@ test("failed editor download offers reload and recovers", { timeout: 60_000 }, a
   const id = await seed(page);
   await page.route(editorPattern, route => route.abort());
   await page.goto(`${baseURL}/app/workbench/${id}`, { waitUntil: "domcontentloaded" });
+  await page.locator("#input-item h3").click();
   await page.getByRole("alert").filter({ hasText: "编辑器加载失败" }).waitFor();
   await page.unroute(editorPattern);
   await page.getByRole("button", { name: "重新加载编辑器", exact: true }).click();
   await page.locator("#input-item h3").click();
   const editor = page.locator('#input-item .tiptap[contenteditable="true"]');
+  await editor.waitFor();
   await editor.fill("重试后可以输入");
   assert.equal(await editor.innerText(), "重试后可以输入");
 });

@@ -3,29 +3,22 @@ import { useEffect } from "react";
 import WorkbenchPage from "@/app/app/workbench/[id]/page";
 import { useResumeStore } from "@/store/useResumeStore";
 import { preloadFontFamily } from "@/utils/fonts";
-import { loadRichTextEditor } from "@/lib/loadRichTextEditor";
+import { preloadRichTextEditor } from "@/lib/loadRichTextEditor";
 import { useTranslations } from "@/i18n/compat/client";
 import { Button } from "@/components/ui/button";
+import { WorkbenchSkeleton } from "@/components/skeletons/WorkbenchSkeleton";
 
 export const Route = createFileRoute("/app/workbench/$id")({
   head: () => ({
     meta: [{ name: "robots", content: "noindex,nofollow" }]
   }),
   ssr: false,
-  loader: async () => {
-    await loadRichTextEditor();
-  },
   pendingMs: 0,
   pendingMinMs: 0,
-  pendingComponent: WorkbenchLoading,
+  pendingComponent: WorkbenchSkeleton,
   errorComponent: WorkbenchLoadError,
   component: WorkbenchRoutePage
 });
-
-function WorkbenchLoading() {
-  const t = useTranslations();
-  return <div role="status" className="min-h-dvh flex items-center justify-center text-muted-foreground">{t("common.editorLoading")}</div>;
-}
 
 function WorkbenchLoadError() {
   const t = useTranslations();
@@ -54,6 +47,24 @@ function WorkbenchRoutePage() {
       console.warn("Failed to preload resume font:", error);
     });
   }, [id, fontFamily]);
+
+  useEffect(() => {
+    // Warm the rich text editor chunk in the background once the workbench is interactive.
+    const schedule =
+      typeof window !== "undefined" && "requestIdleCallback" in window
+        ? (cb: () => void) => {
+            const handle = window.requestIdleCallback(cb, { timeout: 1200 });
+            return () => window.cancelIdleCallback(handle);
+          }
+        : (cb: () => void) => {
+            const handle = setTimeout(cb, 120);
+            return () => clearTimeout(handle);
+          };
+
+    return schedule(() => {
+      preloadRichTextEditor();
+    });
+  }, []);
 
   return <WorkbenchPage />;
 }

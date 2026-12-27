@@ -13,7 +13,18 @@ export const Route = createFileRoute("/app/dashboard")({
 
 function DashboardRouteLayout() {
   useEffect(() => {
-    preloadRichTextEditor();
+    const warm = () => {
+      void import("@/app/app/workbench/[id]/page").catch(() => {});
+      preloadRichTextEditor();
+    };
+
+    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+      const handle = window.requestIdleCallback(warm, { timeout: 2000 });
+      return () => window.cancelIdleCallback(handle);
+    }
+
+    const timer = setTimeout(warm, 800);
+    return () => clearTimeout(timer);
   }, []);
 
   return (

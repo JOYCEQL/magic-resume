@@ -59,14 +59,6 @@ export default function HeroSection() {
           <div className="hero-display-shell">
             <Link
               href="/app/dashboard/resumes"
-              className="hero-sticky-note"
-              aria-label={studio("stickyNote")}
-            >
-              <span>{studio("stickyNote")}</span>
-            </Link>
-
-            <Link
-              href="/app/dashboard/resumes"
               className="hero-display-frame"
               aria-label={hero("cta")}
             >

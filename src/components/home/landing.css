@@ -508,34 +508,6 @@
   box-shadow: 0 0 0 1px rgb(26 25 22 / 8%);
 }
 
-.hero-sticky-note {
-  position: absolute;
-  top: -16px;
-  inset-inline-start: -30px;
-  z-index: 5;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 112px;
-  min-height: 82px;
-  padding: 12px 14px;
-  border-radius: 2px;
-  background: linear-gradient(160deg, #feffba 0%, var(--pg-butter) 100%);
-  box-shadow:
-    0 1px 2px rgb(26 25 22 / 14%),
-    0 12px 24px -10px rgb(26 25 22 / 24%);
-  font-family: var(--pg-font-serif);
-  font-style: italic;
-  font-size: var(--pg-size-sm);
-  color: var(--pg-ink);
-  transform: rotate(-4deg);
-  transition: transform 200ms var(--pg-ease);
-}
-
-.hero-sticky-note:hover {
-  transform: rotate(-1.5deg) translateY(-3px);
-}
-
 /* =========================================================
  * ACT 2: Studio Monochrome Proof Strip
  * ========================================================= */
@@ -2194,10 +2166,6 @@
 
   .hero-display-shell {
     width: calc(100% - 32px);
-  }
-
-  .hero-sticky-note {
-    display: none;
   }
 
   .studio-proof-inner {

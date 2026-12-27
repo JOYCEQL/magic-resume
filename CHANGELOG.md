@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.0.15
+
+[compare changes](https://github.com/JOYCEQL/magic-resume/compare/v2.0.14...v2.0.15)
+
+### 🚀 Enhancements
+
+- Redesign the landing page with a warm studio editorial layout and remove the hero sticky note badge ([a50d6db](https://github.com/JOYCEQL/magic-resume/commit/a50d6db), [6bec634](https://github.com/JOYCEQL/magic-resume/commit/6bec634)).
+- Add Arabic (`ar`) locale with RTL layout, complete translations, 3-language landing switcher, and a balanced 6:6 settings grid ([4f9aa7e](https://github.com/JOYCEQL/magic-resume/commit/4f9aa7e), [6a0f03a](https://github.com/JOYCEQL/magic-resume/commit/6a0f03a), [4433e8d](https://github.com/JOYCEQL/magic-resume/commit/4433e8d), [#406](https://github.com/JOYCEQL/magic-resume/pull/406)).
+- Add 88API as an AI provider, refine provider selection, and compact sponsor sections in READMEs ([6fc4ad5](https://github.com/JOYCEQL/magic-resume/commit/6fc4ad5)).
+- Support custom logos on project and custom sections across all nine templates ([0fde5b0](https://github.com/JOYCEQL/magic-resume/commit/0fde5b0), [#399](https://github.com/JOYCEQL/magic-resume/pull/399)).
+
+### ⚡ Performance
+
+- Remove route-level blocking on the rich text editor, split date inputs, export dialog content, and mobile workbench into lazy chunks, narrow HeroUI Tailwind scanning, add workbench/editor skeleton screens with reload recovery, pre-warm workbench routes on card hover, and enable Brotli/Gzip compression in `server.mjs` ([8d60e39](https://github.com/JOYCEQL/magic-resume/commit/8d60e39)).
+
 ## v2.0.14
 
 [compare changes](https://github.com/JOYCEQL/magic-resume/compare/v2.0.13...v2.0.14)

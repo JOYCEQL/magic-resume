@@ -23,7 +23,7 @@ for (const engine of [chromium, webkit]) {
     await page.goto(`${origin}/app/dashboard/ai`);
     await header.getByText("OrcaRouter", { exact: true }).waitFor();
     await page.getByRole("button", { name: /88API Token聚合平台/ }).click();
-    assert.equal(await header.getByRole("link").getAttribute("href"), "https://88api.ai/sign-up?aff=kJBJ");
+    assert.equal(await header.getByRole("link").getAttribute("href"), "https://88api.net/sign-up?aff=kJBJ");
     assert.equal(await page.getByRole("link", { name: "88api.net" }).getAttribute("href"), "https://88api.net");
     await key.fill("local-test-key");
     await page.reload();

@@ -38,10 +38,10 @@ Magic Resume 是一个现代化的在线简历编辑器，让创建专业简历�
   </tr>
   <tr>
     <td width="22%" align="center" valign="middle">
-      <a href="https://88api.ai/sign-up?aff=kJBJ"><img src="./images/88api-banner.png" alt="88API Token聚合平台" width="140" /></a>
+      <a href="https://88api.net/sign-up?aff=kJBJ"><img src="./images/88api-banner.png" alt="88API Token聚合平台" width="140" /></a>
     </td>
     <td valign="middle">
-      <a href="https://88api.ai/sign-up?aff=kJBJ"><strong>88API Token聚合平台</strong></a> · <a href="https://88api.ai/sign-up?aff=kJBJ">注册</a><br />
+      <a href="https://88api.net/sign-up?aff=kJBJ"><strong>88API Token聚合平台</strong></a> · <a href="https://88api.net/sign-up?aff=kJBJ">注册</a><br />
       感谢 88API Token聚合平台赞助了本项目！88API 是一家由香港企业运营并且主要面向开发者、创作者与 AI 应用用户的一站式多模型 API 平台，通过统一接口接入文本、图片、语音和视频模型，覆盖 AI 编程、智能翻译、内容创作、配音、图像生成、视频生成等常见工作流。系统 Provider中自由添加并切换，支持国际主流付款方式，可提供发票，提供企业级稳定服务。
     </td>
   </tr>

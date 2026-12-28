@@ -80,7 +80,7 @@ export const AI_PROVIDER_DEFINITIONS: Record<AIProvider, ProviderDefinition> = {
     protocols: ["chat-completions"],
     defaultModel: "",
     pdfModel: "",
-    keyUrl: "https://88api.ai/sign-up?aff=kJBJ",
+    keyUrl: "https://88api.net/sign-up?aff=kJBJ",
   },
   openai: {
     name: "OpenAI",

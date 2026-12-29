@@ -136,7 +136,7 @@ try {
   await selectText("目标文字");
   await page.screenshot({ path: `${artifacts}/selection.png`, fullPage: true });
   console.log("PASS: base/local size precedence, reset inheritance, unchanged headings, English labels, 375px/320px toolbars");
-  for (const templateId of ["classic", "modern", "left-right", "timeline", "minimalist", "elegant", "creative", "editorial", "swiss"]) {
+  for (const templateId of ["classic", "modern", "left-right", "timeline", "minimalist", "elegant", "creative", "editorial", "swiss", "purple-line"]) {
     await updateFixture({ templateId });
     await preview.waitFor();
     assert.equal(await preview.evaluate((el) => getComputedStyle(el).fontSize), "20px", templateId);

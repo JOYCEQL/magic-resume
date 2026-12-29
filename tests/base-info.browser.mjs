@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 
 // Start pnpm dev first. Fixtures use a fresh browser context, not saved resumes.
 const baseURL = process.env.PREVIEW_TEST_URL || "http://127.0.0.1:3000";
-const templates = ["classic", "creative", "elegant", "left-right", "minimalist", "modern", "timeline", "editorial"];
+const templates = ["classic", "creative", "elegant", "left-right", "minimalist", "modern", "timeline", "editorial", "purple-line"];
 
 const readAlignment = (root) => Array.from(root.querySelectorAll('[data-resume-section-id="basic"] svg')).map((icon) => {
   let row = icon.parentElement;

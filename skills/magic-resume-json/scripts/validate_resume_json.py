@@ -10,7 +10,7 @@ from pathlib import Path
 
 TEMPLATES = {
     "classic", "modern", "left-right", "timeline", "minimalist",
-    "elegant", "creative", "editorial", "swiss",
+    "elegant", "creative", "editorial", "swiss", "purple-line",
 }
 BASIC_KEYS = {
     "name", "title", "employementStatus", "birthDate", "email", "phone", "location",

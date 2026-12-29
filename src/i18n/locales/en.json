@@ -728,6 +728,10 @@
       "swiss": {
         "name": "Swiss Aesthetic",
         "description": "Artistic Bauhaus layout with strong typographic hierarchy and geometric accents, showing modern minimalism"
+      },
+      "purple-line": {
+        "name": "Purple Line",
+        "description": "Compact single column with a centered header, side photo and fine purple dividers"
       }
     }
   },

@@ -26,6 +26,7 @@ const TEMPLATE_LOADERS: Record<
   creative: () => import("./creative"),
   editorial: () => import("./editorial"),
   swiss: () => import("./swiss"),
+  "purple-line": () => import("./purple-line"),
 };
 
 export function registerTemplateComponent(

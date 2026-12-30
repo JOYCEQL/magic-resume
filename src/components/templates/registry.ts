@@ -11,6 +11,7 @@ import {
   creativeConfig,
   editorialConfig,
   swissConfig,
+  purpleLineConfig,
 } from "./configs";
 import { registerTemplateComponent } from "./loader";
 
@@ -23,6 +24,7 @@ import ElegantTemplate from "./elegant";
 import CreativeTemplate from "./creative";
 import EditorialTemplate from "./editorial";
 import SwissTemplate from "./swiss";
+import PurpleLineTemplate from "./purple-line";
 
 export interface TemplateRegistryEntry {
   config: ResumeTemplate;
@@ -39,6 +41,7 @@ export const TEMPLATE_REGISTRY: TemplateRegistryEntry[] = [
   { config: creativeConfig, Component: CreativeTemplate },
   { config: editorialConfig, Component: EditorialTemplate },
   { config: swissConfig, Component: SwissTemplate },
+  { config: purpleLineConfig, Component: PurpleLineTemplate },
 ];
 
 for (const entry of TEMPLATE_REGISTRY) {

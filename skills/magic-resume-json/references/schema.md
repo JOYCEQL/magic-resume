@@ -29,7 +29,7 @@ activeSection, draggingProjectId, menuSections, globalSettings
 
 - `id`：非空字符串；编辑时保持稳定，新建时用 UUID。各条经历也必须有集合内唯一、稳定的字符串 `id`。
 - `createdAt` / `updatedAt`：ISO 时间，例如 `2026-01-01T08:00:00.000Z`。
-- `templateId`：`classic`、`modern`、`left-right`、`timeline`、`minimalist`、`elegant`、`creative`、`editorial`、`swiss`。
+- `templateId`：`classic`、`modern`、`left-right`、`timeline`、`minimalist`、`elegant`、`creative`、`editorial`、`swiss`、`purple-line`。
 - `activeSection`：必须是 `menuSections` 中已有的 ID，通常用 `basic`。
 - `draggingProjectId`：通常为 `null`，这是编辑器临时状态。
 - 数组为空时使用 `[]`，对象为空时使用 `{}`，不要用 `null` 替代。

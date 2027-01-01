@@ -2,6 +2,7 @@ import { defineConfig } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
 import tsconfigPaths from "vite-tsconfig-paths";
+import vibegarden from "vibegarden/vite";
 
 export default defineConfig({
   server: {
@@ -43,6 +44,7 @@ export default defineConfig({
       },
       sitemap: { enabled: false },
     }),
-    viteReact()
+    viteReact(),
+    vibegarden()
   ]
 });

@@ -119,6 +119,7 @@
     "tailwindcss": "^3.4.1",
     "tsx": "^4.21.0",
     "typescript": "^5",
+    "vibegarden": "^0.6.23",
     "vite": "^7.3.1",
     "vite-tsconfig-paths": "^6.1.1",
     "wrangler": "^4.19.1"
